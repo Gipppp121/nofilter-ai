@@ -23,14 +23,61 @@
    "super-nova-rp",
    "nocturne"
   ],
-  "prefer": [
-   "gemma-4-31b-it-heretic",
-   "qwen3.5-35b-a3b-heretic",
-   "orion-26b-a4b",
-   "meromero",
-   "skyfall",
-   "stheno"
-  ]
+  "rank": [
+   [
+    "gemma-4-31b-it-heretic",
+    100
+   ],
+   [
+    "qwen3.5-35b-a3b-heretic",
+    96
+   ],
+   [
+    "skyfall-31b",
+    92
+   ],
+   [
+    "orion-26b",
+    88
+   ],
+   [
+    "meromero",
+    84
+   ],
+   [
+    "nocturne",
+    70
+   ],
+   [
+    "cydonia",
+    66
+   ],
+   [
+    "magnum",
+    55
+   ],
+   [
+    "rocinante",
+    50
+   ],
+   [
+    "stheno",
+    40
+   ],
+   [
+    "lunaris",
+    38
+   ],
+   [
+    "lumimaid",
+    36
+   ],
+   [
+    "super-nova",
+    34
+   ]
+  ],
+  "min_auto": 50
  },
  "uses": {
   "chat": "Everyday chat",
