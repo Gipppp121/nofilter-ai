@@ -1,0 +1,519 @@
+{
+ "name": "nofilter-ai catalog",
+ "updated": "2026-12-14",
+ "quant": "Q4_K_M",
+ "source": "Hugging Face API, file sizes read 2026-12-14",
+ "cloud": {
+  "provider": "AI Horde",
+  "url": "https://aihorde.net",
+  "key": "none (anonymous key 0000000000)",
+  "match": [
+   "heretic",
+   "abliterat",
+   "uncensor",
+   "derestrict",
+   "stheno",
+   "rocinante",
+   "cydonia",
+   "orion",
+   "lumimaid",
+   "lunaris",
+   "magnum",
+   "skyfall",
+   "super-nova-rp",
+   "nocturne"
+  ],
+  "prefer": [
+   "gemma-4-31b-it-heretic",
+   "qwen3.5-35b-a3b-heretic",
+   "orion-26b-a4b",
+   "meromero",
+   "skyfall",
+   "stheno"
+  ]
+ },
+ "uses": {
+  "chat": "Everyday chat",
+  "coding": "Coding",
+  "writing": "Writing and roleplay",
+  "lowend": "Low-end PCs",
+  "vision": "Vision"
+ },
+ "models": [
+  {
+   "id": "gemma4-31b-heretic",
+   "name": "Gemma 4 31B ARA Heretic",
+   "repo": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
+   "use": [
+    "chat",
+    "vision"
+   ],
+   "params_b": 30.7,
+   "active_b": null,
+   "score": 92,
+   "vision": true,
+   "file": "gemma-4-31B-it-ARA-heretic.Q4_K_M.gguf",
+   "size_gb": 18.69,
+   "native_ctx": 262144,
+   "license": "apache-2.0",
+   "pull": "hf.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
+   "cloud_match": "gemma-4-31b-it-heretic",
+   "notes": "Strongest all-rounder that fits a 24 GB card."
+  },
+  {
+   "id": "gemma4-31b-heretic-v1",
+   "name": "Gemma 4 31B Uncensored Heretic v1",
+   "repo": "llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF",
+   "use": [
+    "chat",
+    "writing",
+    "vision"
+   ],
+   "params_b": 30.7,
+   "active_b": null,
+   "score": 91,
+   "vision": true,
+   "file": "gemma-4-31B-it-uncensored-heretic-Q4_K_M.gguf",
+   "size_gb": 18.69,
+   "native_ctx": 262144,
+   "license": "apache-2.0",
+   "pull": "hf.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF",
+   "cloud_match": "gemma-4-31b-it-heretic",
+   "notes": "Same base as the free cloud default."
+  },
+  {
+   "id": "qwen36-35b-a3b-heretic",
+   "name": "Qwen3.6 35B A3B Uncensored Heretic",
+   "repo": "llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-GGUF",
+   "use": [
+    "chat",
+    "coding"
+   ],
+   "params_b": 34.7,
+   "active_b": 3,
+   "score": 90,
+   "vision": false,
+   "file": "Qwen3.6-35B-A3B-uncensored-heretic-Q4_K_M.gguf",
+   "size_gb": 21.23,
+   "native_ctx": 262144,
+   "license": "apache-2.0",
+   "pull": "hf.co/llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-GGUF",
+   "cloud_match": null,
+   "notes": "MoE with 3B active, fast even with partial CPU offload."
+  },
+  {
+   "id": "qwen38-27b-abliterated",
+   "name": "Huihui Qwen3.8 27B Abliterated",
+   "repo": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+   "use": [
+    "chat",
+    "coding"
+   ],
+   "params_b": 27.3,
+   "active_b": null,
+   "score": 89,
+   "vision": false,
+   "file": "Huihui-Qwen3.8-27B-abliterated-UD-DW-Q4_K_M.gguf",
+   "size_gb": 16.55,
+   "native_ctx": 262144,
+   "license": "apache-2.0",
+   "pull": "hf.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+   "cloud_match": null,
+   "notes": "Most downloaded abliterated 27B on Hugging Face."
+  },
+  {
+   "id": "gemma4-26b-a4b-heretic",
+   "name": "Gemma 4 26B A4B Ultra Uncensored Heretic",
+   "repo": "llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF",
+   "use": [
+    "chat",
+    "vision"
+   ],
+   "params_b": 25.2,
+   "active_b": 4,
+   "score": 87,
+   "vision": true,
+   "file": "gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q4_K_M.gguf",
+   "size_gb": 16.8,
+   "native_ctx": 262144,
+   "license": "apache-2.0",
+   "pull": "hf.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF",
+   "cloud_match": null,
+   "notes": "MoE with 4B active, very fast for its size."
+  },
+  {
+   "id": "gptoss-20b-derestricted",
+   "name": "gpt-oss 20B Derestricted",
+   "repo": "MaziyarPanahi/gpt-oss-20b-Derestricted-GGUF",
+   "use": [
+    "coding",
+    "chat"
+   ],
+   "params_b": 20.9,
+   "active_b": 3.6,
+   "score": 84,
+   "vision": false,
+   "file": "gpt-oss-20b-Derestricted.Q4_K_M.gguf",
+   "size_gb": 15.81,
+   "native_ctx": 131072,
+   "license": "see model card",
+   "pull": "hf.co/MaziyarPanahi/gpt-oss-20b-Derestricted-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/MaziyarPanahi/gpt-oss-20b-Derestricted-GGUF",
+   "cloud_match": null,
+   "notes": "OpenAI open weights with the refusal layer removed."
+  },
+  {
+   "id": "qwen3-coder-next-heretic",
+   "name": "Qwen3 Coder Next Uncensored Heretic",
+   "repo": "llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF",
+   "use": [
+    "coding"
+   ],
+   "params_b": 79.7,
+   "active_b": 3,
+   "score": 93,
+   "vision": false,
+   "file": "Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf",
+   "size_gb": 49.77,
+   "native_ctx": 262144,
+   "license": "apache-2.0",
+   "pull": "hf.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF",
+   "cloud_match": null,
+   "notes": "80B MoE coding model for 48 GB+ machines."
+  },
+  {
+   "id": "llama33-70b-abliterated",
+   "name": "Llama 3.3 70B Instruct Abliterated",
+   "repo": "bartowski/Llama-3.3-70B-Instruct-abliterated-GGUF",
+   "use": [
+    "chat",
+    "writing"
+   ],
+   "params_b": 70.6,
+   "active_b": null,
+   "score": 88,
+   "vision": false,
+   "file": "Llama-3.3-70B-Instruct-abliterated-Q4_K_M.gguf",
+   "size_gb": 42.52,
+   "native_ctx": 131072,
+   "license": "llama3.3",
+   "pull": "hf.co/bartowski/Llama-3.3-70B-Instruct-abliterated-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-abliterated-GGUF",
+   "cloud_match": null,
+   "notes": "Classic dense 70B for workstations and big Macs."
+  },
+  {
+   "id": "cydonia-24b-v42",
+   "name": "Cydonia 24B v4.2",
+   "repo": "bartowski/TheDrummer_Cydonia-24B-v4.2.0-GGUF",
+   "use": [
+    "writing"
+   ],
+   "params_b": 23.6,
+   "active_b": null,
+   "score": 86,
+   "vision": false,
+   "file": "TheDrummer_Cydonia-24B-v4.2.0-Q4_K_M.gguf",
+   "size_gb": 14.33,
+   "native_ctx": 131072,
+   "license": "see model card",
+   "pull": "hf.co/bartowski/TheDrummer_Cydonia-24B-v4.2.0-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/bartowski/TheDrummer_Cydonia-24B-v4.2.0-GGUF",
+   "cloud_match": null,
+   "notes": "Creative writing and roleplay finetune by TheDrummer."
+  },
+  {
+   "id": "orion-26b-a4b",
+   "name": "Orion 26B A4B v1.1",
+   "repo": "bartowski/TheDrummer_Orion-26B-A4B-v1.1-GGUF",
+   "use": [
+    "writing"
+   ],
+   "params_b": 25.2,
+   "active_b": 4,
+   "score": 85,
+   "vision": true,
+   "file": "TheDrummer_Orion-26B-A4B-v1.1-Q4_K_M.gguf",
+   "size_gb": 17.97,
+   "native_ctx": 262144,
+   "license": "see model card",
+   "pull": "hf.co/bartowski/TheDrummer_Orion-26B-A4B-v1.1-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/bartowski/TheDrummer_Orion-26B-A4B-v1.1-GGUF",
+   "cloud_match": "orion-26b-a4b-v1.1",
+   "notes": "Gemma 4 MoE storyteller by TheDrummer."
+  },
+  {
+   "id": "big-tiger-gemma-27b-v3",
+   "name": "Big Tiger Gemma 27B v3",
+   "repo": "bartowski/TheDrummer_Big-Tiger-Gemma-27B-v3-GGUF",
+   "use": [
+    "writing",
+    "chat"
+   ],
+   "params_b": 28.4,
+   "active_b": null,
+   "score": 83,
+   "vision": true,
+   "file": "TheDrummer_Big-Tiger-Gemma-27B-v3-Q4_K_M.gguf",
+   "size_gb": 17.34,
+   "native_ctx": 131072,
+   "license": "see model card",
+   "pull": "hf.co/bartowski/TheDrummer_Big-Tiger-Gemma-27B-v3-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/bartowski/TheDrummer_Big-Tiger-Gemma-27B-v3-GGUF",
+   "cloud_match": null,
+   "notes": "Decensored Gemma 3 27B with a blunt voice."
+  },
+  {
+   "id": "rocinante-12b",
+   "name": "Rocinante 12B v1.1",
+   "repo": "bartowski/Rocinante-12B-v1.1-GGUF",
+   "use": [
+    "writing"
+   ],
+   "params_b": 12.2,
+   "active_b": null,
+   "score": 74,
+   "vision": false,
+   "file": "Rocinante-12B-v1.1-Q4_K_M.gguf",
+   "size_gb": 7.48,
+   "native_ctx": 1024000,
+   "license": "other",
+   "pull": "hf.co/bartowski/Rocinante-12B-v1.1-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/bartowski/Rocinante-12B-v1.1-GGUF",
+   "cloud_match": null,
+   "notes": "Popular 12B storyteller, fits 8 GB cards."
+  },
+  {
+   "id": "stheno-8b-v32",
+   "name": "L3 8B Stheno v3.2",
+   "repo": "bartowski/L3-8B-Stheno-v3.2-GGUF",
+   "use": [
+    "writing"
+   ],
+   "params_b": 8.0,
+   "active_b": null,
+   "score": 66,
+   "vision": false,
+   "file": "L3-8B-Stheno-v3.2-Q4_K_M.gguf",
+   "size_gb": 4.92,
+   "native_ctx": 8192,
+   "license": "cc-by-nc-4.0",
+   "pull": "hf.co/bartowski/L3-8B-Stheno-v3.2-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF",
+   "cloud_match": "l3-8b-stheno-v3.2",
+   "notes": "Lightweight roleplay classic, 8K context."
+  },
+  {
+   "id": "gemma4-12b-heretic",
+   "name": "Gemma 4 12B Heretic Abliterated",
+   "repo": "culturerevolt/gemma-4-12b-heretic-abliterated-GGUF",
+   "use": [
+    "chat",
+    "vision"
+   ],
+   "params_b": 11.9,
+   "active_b": null,
+   "score": 78,
+   "vision": true,
+   "file": "gemma-4-12b-heretic-Q4_K_M.gguf",
+   "size_gb": 7.38,
+   "native_ctx": 262144,
+   "license": "apache-2.0",
+   "pull": "hf.co/culturerevolt/gemma-4-12b-heretic-abliterated-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/culturerevolt/gemma-4-12b-heretic-abliterated-GGUF",
+   "cloud_match": null,
+   "notes": "Best pick for 8 to 12 GB cards."
+  },
+  {
+   "id": "dsv4pro-qwen35-9b-heretic",
+   "name": "DeepSeek V4 Pro Distill Qwen3.5 9B Heretic",
+   "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF",
+   "use": [
+    "chat",
+    "coding"
+   ],
+   "params_b": 9.2,
+   "active_b": null,
+   "score": 76,
+   "vision": false,
+   "file": "DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q4_K_M.gguf",
+   "size_gb": 5.78,
+   "native_ctx": 262144,
+   "license": "apache-2.0",
+   "pull": "hf.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF",
+   "cloud_match": null,
+   "notes": "Reasoning distill, strong for 6 to 8 GB."
+  },
+  {
+   "id": "qwen38-9b-distill-heretic",
+   "name": "Qwen3.8 9B Distill Uncensored Heretic",
+   "repo": "mradermacher/Qwen3.8-9B-Distill-uncensored-heretic-GGUF",
+   "use": [
+    "chat"
+   ],
+   "params_b": 9.2,
+   "active_b": null,
+   "score": 75,
+   "vision": false,
+   "file": "Qwen3.8-9B-Distill-uncensored-heretic.Q4_K_M.gguf",
+   "size_gb": 5.78,
+   "native_ctx": 262144,
+   "license": "apache-2.0",
+   "pull": "hf.co/mradermacher/Qwen3.8-9B-Distill-uncensored-heretic-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/mradermacher/Qwen3.8-9B-Distill-uncensored-heretic-GGUF",
+   "cloud_match": null,
+   "notes": "Newer Qwen3.8 distill, same size class."
+  },
+  {
+   "id": "qwen35-9b-hauhau",
+   "name": "Qwen3.5 9B Uncensored Aggressive",
+   "repo": "HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive",
+   "use": [
+    "chat"
+   ],
+   "params_b": 9.0,
+   "active_b": null,
+   "score": 73,
+   "vision": false,
+   "file": "Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+   "size_gb": 5.63,
+   "native_ctx": 262144,
+   "license": "apache-2.0",
+   "pull": "hf.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive:Q4_K_M",
+   "hf_url": "https://huggingface.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive",
+   "cloud_match": null,
+   "notes": "Aggressive decensor, very few refusals."
+  },
+  {
+   "id": "ornith-9b",
+   "name": "Ornith 1.5 9B Uncensored",
+   "repo": "mradermacher/Ornith-1.5-9B-uncensored-GGUF",
+   "use": [
+    "chat",
+    "writing"
+   ],
+   "params_b": 9.0,
+   "active_b": null,
+   "score": 72,
+   "vision": false,
+   "file": "Ornith-1.5-9B-uncensored.Q4_K_M.gguf",
+   "size_gb": 5.63,
+   "native_ctx": 262144,
+   "license": "apache-2.0",
+   "pull": "hf.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF",
+   "cloud_match": null,
+   "notes": "Over 2M downloads on Hugging Face."
+  },
+  {
+   "id": "qwen3vl-8b-abliterated",
+   "name": "Qwen3 VL 8B Abliterated",
+   "repo": "mradermacher/Qwen3-VL-8B-Instruct-abliterated-GGUF",
+   "use": [
+    "vision",
+    "chat"
+   ],
+   "params_b": 8.2,
+   "active_b": null,
+   "score": 70,
+   "vision": true,
+   "file": "Qwen3-VL-8B-Instruct-abliterated.Q4_K_M.gguf",
+   "size_gb": 5.03,
+   "native_ctx": 262144,
+   "license": "apache-2.0",
+   "pull": "hf.co/mradermacher/Qwen3-VL-8B-Instruct-abliterated-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/mradermacher/Qwen3-VL-8B-Instruct-abliterated-GGUF",
+   "cloud_match": null,
+   "notes": "Reads images without refusing."
+  },
+  {
+   "id": "gemma4-e4b-heretic",
+   "name": "Gemma 4 E4B Ultra Uncensored Heretic",
+   "repo": "llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF",
+   "use": [
+    "lowend",
+    "vision"
+   ],
+   "params_b": 7.5,
+   "active_b": 4,
+   "score": 64,
+   "vision": true,
+   "file": "gemma-4-E4B-it-ultra-uncensored-heretic-Q4_K_M.gguf",
+   "size_gb": 5.34,
+   "native_ctx": 131072,
+   "license": "apache-2.0",
+   "pull": "hf.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF",
+   "cloud_match": "gemma-4-e4b-it-ultra-uncensored-heretic",
+   "notes": "Edge model for laptops with 8 GB RAM."
+  },
+  {
+   "id": "dsv4pro-qwen35-4b-heretic",
+   "name": "DeepSeek V4 Pro Distill Qwen3.5 4B Heretic",
+   "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+   "use": [
+    "lowend",
+    "chat"
+   ],
+   "params_b": 4.3,
+   "active_b": null,
+   "score": 60,
+   "vision": false,
+   "file": "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q4_K_M.gguf",
+   "size_gb": 2.78,
+   "native_ctx": 262144,
+   "license": "apache-2.0",
+   "pull": "hf.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+   "cloud_match": null,
+   "notes": "Runs on CPU only machines."
+  },
+  {
+   "id": "qwen35-4b-abliterated",
+   "name": "Huihui Qwen3.5 4B Abliterated",
+   "repo": "mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF",
+   "use": [
+    "lowend"
+   ],
+   "params_b": 4.2,
+   "active_b": null,
+   "score": 58,
+   "vision": false,
+   "file": "Huihui-Qwen3.5-4B-abliterated.Q4_K_M.gguf",
+   "size_gb": 2.71,
+   "native_ctx": 262144,
+   "license": "apache-2.0",
+   "pull": "hf.co/mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF",
+   "cloud_match": null,
+   "notes": "Smallest Qwen3.5 abliterated build."
+  },
+  {
+   "id": "lfm25-2.6b-heretic",
+   "name": "LFM2.5 2.6B Heretic",
+   "repo": "Abiray/LFM2.5-2.6B-Heretic-Abliterated-GGUF",
+   "use": [
+    "lowend"
+   ],
+   "params_b": 2.7,
+   "active_b": null,
+   "score": 50,
+   "vision": false,
+   "file": "LFM2.5-2.6B-heretic-Q4_K_M.gguf",
+   "size_gb": 1.67,
+   "native_ctx": 128000,
+   "license": "apache-2.0",
+   "pull": "hf.co/Abiray/LFM2.5-2.6B-Heretic-Abliterated-GGUF:Q4_K_M",
+   "hf_url": "https://huggingface.co/Abiray/LFM2.5-2.6B-Heretic-Abliterated-GGUF",
+   "cloud_match": null,
+   "notes": "1.7 GB download, works on almost anything."
+  }
+ ]
+}
