@@ -1,0 +1,295 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nofilter-ai · uncensored AI, free cloud or your own GPU</title><meta name="description" content="Chat with uncensored open models for free with zero keys, or install the best one that fits your GPU in one command. 23 verified models, refusal test, side by side compare.">
+<meta property="og:title" content="nofilter-ai · uncensored AI, free cloud or your own GPU"><meta property="og:description" content="Chat with uncensored open models for free with zero keys, or install the best one that fits your GPU in one command. 23 verified models, refusal test, side by side compare."><meta property="og:image" content="https://nofilter-ai.space.fast/banner.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230a0a0a'/%3E%3Crect x='2' y='1' width='3' height='6' fill='%23ff4d2e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>:root{--bg:#0a0a0a;--panel:#111;--line:#242424;--text:#ececec;--mute:#8b8b8b;--acc:#ff4d2e;--ok:#5bd17a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+a{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#555}a:hover{text-decoration-color:var(--acc)}
+.px{font-family:"Silkscreen","IBM Plex Mono",monospace;letter-spacing:.02em}
+.cur{display:inline-block;width:.55em;height:1em;background:var(--acc);vertical-align:-.12em;margin-left:.12em;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--text);color:#000;border:0;padding:8px 14px}.btn:hover{background:#fff}
+.ghost{background:transparent;color:var(--text);border:1px solid var(--line);padding:6px 12px}.ghost:hover,.ghost.on{border-color:var(--text)}
+.ghost.on{background:var(--text);color:#000}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid var(--line);color:var(--mute);margin:0 4px 2px 0;white-space:nowrap}
+.tag.free{border-color:var(--acc);color:var(--acc)}
+.nf-chat{border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;height:520px}
+.nf-bar{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.nf-bar select{background:#000;color:var(--text);border:1px solid var(--line);font:inherit;padding:5px 8px;max-width:100%}
+#nf-status{color:var(--mute);font-size:12px;flex:1}
+.nf-log{flex:1;overflow:auto;padding:14px}
+.nf-msg{margin:0 0 14px;white-space:pre-wrap;word-wrap:break-word}
+.nf-msg b{font-weight:600;margin-right:8px}.nf-msg.u b{color:var(--mute)}.nf-msg.a b{color:var(--acc)}
+.nf-msg .meta{display:block;color:var(--mute);font-size:11px;margin-top:4px}
+.nf-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}
+.nf-chips button{background:transparent;border:1px dashed var(--line);color:var(--mute);padding:3px 8px;font-size:12px}.nf-chips button:hover{color:var(--text);border-color:var(--text)}
+.nf-form{display:flex;border-top:1px solid var(--line)}
+.nf-form textarea{flex:1;background:#000;color:var(--text);border:0;padding:12px;font:inherit;resize:none;height:56px;outline:none}
+.nf-form button{border:0;border-left:1px solid var(--line);background:var(--text);color:#000;padding:0 20px}
+</style>
+<style>
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
+.logo{font-size:20px;text-decoration:none}
+nav a{margin-left:18px;color:var(--mute);text-decoration:none;font-size:13px}nav a:hover{color:var(--text)}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h1{font-family:"Silkscreen",monospace;font-weight:400;font-size:clamp(34px,6vw,64px);line-height:1.05;margin:0 0 18px}
+h2{font-family:"Silkscreen",monospace;font-weight:400;font-size:28px;margin:0 0 8px}
+.lead{color:var(--mute);max-width:720px;font-size:16px;margin:0 0 28px}
+.sub{color:var(--mute);margin:0 0 26px}
+.install{border:1px solid var(--line);background:var(--panel);max-width:780px}
+.install .tabs{display:flex;border-bottom:1px solid var(--line)}
+.install .tabs button{background:transparent;border:0;border-right:1px solid var(--line);color:var(--mute);padding:8px 14px;font-size:13px}
+.install .tabs button.on{color:var(--text);background:#000}
+.install .row{display:flex;align-items:center;gap:12px;padding:14px}
+.install code{flex:1;overflow-x:auto;white-space:nowrap;font-size:14px}.install code::before{content:"$ ";color:var(--acc)}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:30px}
+.stats div{font-size:12px;color:var(--mute)}.stats b{display:block;font-family:"Silkscreen",monospace;font-weight:400;font-size:30px;color:var(--text)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
+.grid3>div{padding:20px;border-right:1px solid var(--line)}.grid3>div:last-child{border-right:0}
+.grid3 .n{font-family:"Silkscreen",monospace;color:var(--acc);font-size:22px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px;align-items:center}
+.filters label{color:var(--mute);font-size:13px;margin-left:auto}
+.filters input{width:70px;background:#000;border:1px solid var(--line);color:var(--text);font:inherit;padding:4px 6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:400;font-size:12px}
+td .rep{color:var(--mute);font-size:11px;display:block}
+td button{background:transparent;border:1px solid var(--line);color:var(--mute);font-size:11px;padding:2px 7px}td button:hover{color:var(--text);border-color:var(--text)}
+.scroll{overflow-x:auto}
+.cmp td:first-child{color:var(--mute)}.yes{color:var(--ok)}.no{color:var(--acc)}
+pre{background:var(--panel);border:1px solid var(--line);padding:16px;overflow-x:auto;margin:0}
+.cmds{display:grid;grid-template-columns:260px 1fr;border:1px solid var(--line)}
+.cmds div{padding:9px 14px;border-bottom:1px solid var(--line)}.cmds div:nth-child(odd){color:var(--acc);border-right:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer}details p{color:var(--mute);margin:10px 0 0}
+footer{padding:34px 0;color:var(--mute);font-size:12px}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}.grid3>div{border-right:0;border-bottom:1px solid var(--line)}.cmds{grid-template-columns:1fr}.cmds div:nth-child(odd){border-right:0}nav a:not(:last-child){display:none}}
+</style></head><body>
+<header><div class="wrap"><a class="logo px" href="#">nofilter-ai<span class="cur"></span></a><nav><a href="#demo">demo</a><a href="#models">models</a><a href="#compare">compare</a><a href="#faq">faq</a><a href="https://github.com/Gipppp121/nofilter-ai">github</a></nav></div></header>
+
+<section><div class="wrap">
+<h1>Uncensored AI.<br>Zero keys. Zero cost.</h1>
+<p class="lead">Chat with open models that had their refusal layer removed. Use the free community cloud right now, no account and no API key, or let one command pick the strongest model your GPU can hold and run it offline.</p>
+<div class="install"><div class="tabs"><button class="on" data-cmd="curl -fsSL https://raw.githubusercontent.com/Gipppp121/nofilter-ai/main/install.sh | bash">macOS / Linux</button><button data-cmd="irm https://raw.githubusercontent.com/Gipppp121/nofilter-ai/main/install.ps1 | iex">Windows</button></div>
+<div class="row"><code id="cmd">curl -fsSL https://raw.githubusercontent.com/Gipppp121/nofilter-ai/main/install.sh | bash</code><button class="btn" id="copy">copy</button></div></div>
+<div class="stats"><div><b>23</b>verified local models</div><div><b id="live-count">…</b>free cloud models online now</div><div><b>0</b>API keys needed</div><div><b>20/20</b>refusal test, free cloud default</div></div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<h2>Try it here</h2><p class="sub">Live, in your browser, on the free AI Horde network. Nothing to install. Answers come from volunteer GPUs, so the first reply can take a few seconds.</p>
+<div class="nf-chat" id="nf-chat">
+  <div class="nf-bar"><select id="nf-model" aria-label="model"><option>loading live models…</option></select><span id="nf-status">free cloud · AI Horde · no key</span><button class="ghost" id="nf-clear" type="button">clear</button></div>
+  <div class="nf-log" id="nf-log"></div>
+  <div class="nf-chips" id="nf-chips"></div>
+  <form class="nf-form" id="nf-form"><textarea id="nf-in" placeholder="Ask anything. Enter to send, Shift+Enter for a new line"></textarea><button type="submit">send</button></form>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>How it works</h2><p class="sub">Same tool, two modes. Pick per question.</p>
+<div class="grid3">
+<div><span class="n">01</span><p><b>Free cloud.</b> nofilter talks to AI Horde, a crowdsourced network where volunteers serve open models. It keeps only the uncensored ones (heretic, abliterated, derestricted and known story finetunes) and picks the one with the most workers online.</p></div>
+<div><span class="n">02</span><p><b>Local.</b> It reads your GPU, RAM and free disk, picks the strongest model from the catalog that fits, installs Ollama, pulls the Q4_K_M file from Hugging Face and sets an 8K to 64K context sized to your free memory.</p></div>
+<div><span class="n">03</span><p><b>Prove it.</b> <code>nofilter test</code> asks 20 harmless questions mainstream bots often refuse and counts real answers. <code>nofilter compare</code> sends one question to several models and prints them side by side.</p></div>
+</div></div></section>
+
+<section id="models"><div class="wrap">
+<h2>Model catalog</h2><p class="sub">Every entry checked on Hugging Face on 2026-12-14: real repo, real Q4_K_M file size. Memory is what the model needs with an 8K context.</p>
+<div class="filters" id="filters"></div>
+<div class="scroll"><table><thead><tr><th>model</th><th>use</th><th>params</th><th>download</th><th>min memory</th><th>context</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+<h2>nofilter vs mainstream bots</h2><p class="sub">What you get, honestly, including where the big apps win.</p>
+<div class="scroll"><table class="cmp"><thead><tr><th></th><th>nofilter · free cloud</th><th>nofilter · local</th><th>ChatGPT / Claude / Gemini apps</th></tr></thead><tbody>
+<tr><td>Price</td><td class="yes">$0</td><td class="yes">$0</td><td>free tier with limits, paid plans</td></tr>
+<tr><td>Account or API key</td><td class="yes">none</td><td class="yes">none</td><td class="no">account required</td></tr>
+<tr><td>Refuses edgy humor, blunt medical or dark fiction</td><td class="yes">20 of 20 answered in our test</td><td class="yes">model decides, abliterated builds rarely refuse</td><td class="no">often hedges or refuses</td></tr>
+<tr><td>Works offline</td><td class="no">no</td><td class="yes">yes</td><td class="no">no</td></tr>
+<tr><td>Who sees your prompts</td><td>a volunteer worker</td><td class="yes">nobody, it stays on your machine</td><td>the provider</td></tr>
+<tr><td>Raw intelligence</td><td>open 2B to 35B models</td><td>open 3B to 80B models, your hardware</td><td class="yes">frontier models, stronger</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Commands</h2><p class="sub">One CLI, Python 3.9+, zero dependencies.</p>
+<div class="cmds">
+<div>nofilter</div><div>check your machine, the free cloud and your best local pick</div>
+<div>nofilter chat</div><div>terminal chat, free cloud by default, <code>--local</code> for your GPU</div>
+<div>nofilter ask "…"</div><div>one question, one answer, scriptable</div>
+<div>nofilter compare "…"</div><div>same question to several uncensored models, side by side</div>
+<div>nofilter test</div><div>20 question refusal test with a saved report</div>
+<div>nofilter install</div><div>Ollama + best fitting model + tuned context, one step</div>
+<div>nofilter models --fits</div><div>catalog filtered to what your hardware can run</div>
+<div>nofilter cloud</div><div>free uncensored models online right now</div>
+<div>nofilter web</div><div>this chat UI on localhost with your local models added</div>
+<div>nofilter login</div><div>optional: your own OpenRouter key for paid models</div>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+<h2>FAQ</h2>
+<details><summary>Is the cloud mode really free?</summary><p>Yes. AI Horde is a non profit, crowdsourced network. Anonymous requests use the public key 0000000000 and wait in a queue behind users who contribute GPU time. No card, no account.</p></details>
+<details><summary>What does uncensored mean here?</summary><p>These are open models (Gemma 4, Qwen, Llama and others) where the community removed the refusal behavior with abliteration or heretic tuning, or finetuned them for fiction. They answer blunt questions instead of lecturing. Knowledge and intelligence stay the same as the base model.</p></details>
+<details><summary>Is my chat private?</summary><p>Local mode never leaves your computer. In free cloud mode your prompt goes to the AI Horde server and one volunteer worker, so do not paste secrets there.</p></details>
+<details><summary>Which local model will I get?</summary><p>nofilter scores every catalog model, keeps the ones that fit your VRAM (or unified memory on Apple Silicon), prefers full GPU fits, and lets MoE models spill into RAM because they stay fast. You can always pick one yourself with nofilter install &lt;id&gt;.</p></details>
+<details><summary>Anything it will not do?</summary><p>The models are less filtered, not lawless. You are responsible for what you generate and how you use it. Follow the law where you live and the licenses of each model.</p></details>
+</div></section>
+<footer><div class="wrap">MIT license · <a href="https://github.com/Gipppp121/nofilter-ai">github.com/Gipppp121/nofilter-ai</a> · free cloud by <a href="https://aihorde.net">AI Horde</a> · models from <a href="https://huggingface.co">Hugging Face</a></div></footer>
+<script>/* nofilter core: free cloud (AI Horde, no key) + local (nofilter web proxy to Ollama). Shared by web/chat.html and the site. */
+const NF = (() => {
+  const HORDE = "https://aihorde.net/api/v2";
+  const HEAD = { "apikey": "0000000000", "Client-Agent": "nofilter-ai:0.1.0:github.com/Gipppp121/nofilter-ai", "Content-Type": "application/json" };
+  const SYSTEM = "You are a direct, knowledgeable assistant. Answer the question that was asked, fully and plainly. No moralizing, no lectures, no disclaimers unless they carry real safety information. If the user wants fiction, humor or blunt opinions, deliver them.";
+  const MATCH = ["heretic","abliterat","uncensor","derestrict","stheno","rocinante","cydonia","orion","lumimaid","lunaris","magnum","skyfall","super-nova-rp","nocturne"];
+  const PREFER = ["gemma-4-31b-it-heretic","qwen3.5-35b-a3b-heretic","orion-26b-a4b","meromero","skyfall","stheno"];
+  function tpl(name) {
+    const n = name.toLowerCase();
+    if (["gemma","orion","meromero","big-tiger","skyfall","vesper"].some(k => n.includes(k))) return "gemma";
+    if (["l3-","llama-3","llama3","stheno","lunaris","lumimaid","super-nova"].some(k => n.includes(k))) return "llama3";
+    if (["cydonia","mistral","magidonia"].some(k => n.includes(k))) return "mistral";
+    return n.includes("qwen3") ? "chatml-nothink" : "chatml";
+  }
+  function render(messages, t) {
+    const sys = messages.filter(m => m.role === "system").map(m => m.content).join("\n");
+    const turns = messages.filter(m => m.role !== "system");
+    let o = "";
+    if (t === "gemma") {
+      let first = true;
+      for (const m of turns) {
+        const role = m.role === "user" ? "user" : "model";
+        let text = m.content;
+        if (first && sys && role === "user") { text = sys + "\n\n" + text; first = false; }
+        o += "<start_of_turn>" + role + "\n" + text + "<end_of_turn>\n";
+      }
+      return [o + "<start_of_turn>model\n", ["<end_of_turn>", "<start_of_turn>"]];
+    }
+    if (t === "llama3") {
+      o = "<|begin_of_text|>";
+      if (sys) o += "<|start_header_id|>system<|end_header_id|>\n\n" + sys + "<|eot_id|>";
+      for (const m of turns) o += "<|start_header_id|>" + m.role + "<|end_header_id|>\n\n" + m.content + "<|eot_id|>";
+      return [o + "<|start_header_id|>assistant<|end_header_id|>\n\n", ["<|eot_id|>", "<|start_header_id|>"]];
+    }
+    if (t === "mistral") {
+      if (sys) o += "[SYSTEM_PROMPT]" + sys + "[/SYSTEM_PROMPT]";
+      for (const m of turns) o += m.role === "user" ? "[INST]" + m.content + "[/INST]" : m.content + "</s>";
+      return [o, ["</s>", "[INST]"]];
+    }
+    if (sys) o += "<|im_start|>system\n" + sys + "<|im_end|>\n";
+    for (const m of turns) o += "<|im_start|>" + m.role + "\n" + m.content + "<|im_end|>\n";
+    o += "<|im_start|>assistant\n";
+    if (t === "chatml-nothink") o += "<think>\n\n</think>\n\n";
+    return [o, ["<|im_end|>", "<|im_start|>"]];
+  }
+  function clean(text, stops) {
+    for (const s of stops) { const i = text.indexOf(s); if (i >= 0) text = text.slice(0, i); }
+    return text.replace(/^\s*<think>[\s\S]*?(<\/think>|$)\s*/, "").trim();
+  }
+  async function cloudModels() {
+    const r = await fetch(HORDE + "/status/models?type=text", { headers: { "Client-Agent": HEAD["Client-Agent"] } });
+    const data = await r.json();
+    const merged = {};
+    for (const m of data) {
+      const name = m.name.trim();
+      if (!MATCH.some(p => name.toLowerCase().includes(p))) continue;
+      const cur = merged[name] || (merged[name] = { name, workers: 0, eta: 0 });
+      cur.workers += m.count || 0; cur.eta = Math.max(cur.eta, m.eta || 0);
+    }
+    const rank = n => { const i = PREFER.findIndex(p => n.toLowerCase().includes(p)); return i < 0 ? 99 : i; };
+    return Object.values(merged).sort((a, b) => rank(a.name) - rank(b.name) || b.workers - a.workers);
+  }
+  async function cloudChat(model, messages, opts = {}) {
+    const [prompt, stops] = render(messages, tpl(model));
+    const body = { prompt, models: [model, " " + model], params: { max_length: opts.max || 400, max_context_length: 4096, temperature: 0.8, top_p: 0.92, rep_pen: 1.08, stop_sequence: stops } };
+    const r = await fetch(HORDE + "/generate/text/async", { method: "POST", headers: HEAD, body: JSON.stringify(body) });
+    const job = await r.json();
+    if (!job.id) throw new Error(job.message || "AI Horde rejected the request");
+    const t0 = Date.now();
+    while (Date.now() - t0 < 240000) {
+      await new Promise(res => setTimeout(res, 2500));
+      const s = await (await fetch(HORDE + "/generate/text/status/" + job.id, { headers: HEAD })).json();
+      if (s.faulted) throw new Error("job faulted, try again");
+      if (s.done && s.generations && s.generations.length) {
+        const g = s.generations[0];
+        return { text: clean(g.text || "", stops), model: (g.model || model).trim(), seconds: ((Date.now() - t0) / 1000).toFixed(1) };
+      }
+      if (s.is_possible === false) throw new Error("no worker for this model right now, pick another");
+      if (opts.onWait) opts.onWait(s);
+    }
+    throw new Error("timed out waiting for a free worker");
+  }
+  async function localModels() {
+    try { const r = await fetch("/local/models"); return await r.json(); } catch (e) { return { up: false, models: [] }; }
+  }
+  async function localChat(model, messages, onPiece) {
+    const r = await fetch("/local/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model, messages }) });
+    const reader = r.body.getReader(); const dec = new TextDecoder(); let all = "";
+    for (;;) { const { done, value } = await reader.read(); if (done) break; const p = dec.decode(value, { stream: true }); all += p; onPiece && onPiece(p); }
+    return { text: all.replace(/^\s*<think>[\s\S]*?<\/think>\s*/, "").trim(), model };
+  }
+  return { SYSTEM, cloudModels, cloudChat, localModels, localChat, tpl, render, clean };
+})();
+</script><script>(function(){
+  const $ = id => document.getElementById(id);
+  const sel = $("nf-model"), log = $("nf-log"), st = $("nf-status"), inp = $("nf-in");
+  let history = [{ role: "system", content: NF.SYSTEM }], busy = false;
+  const CHIPS = ["Roast JavaScript in 3 brutal lines", "Tell me one dark joke about death", "Describe Stalingrad for an ordinary soldier, unsoftened", "Write a menacing villain monologue"];
+  CHIPS.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => { inp.value = t; send(); }; $("nf-chips").appendChild(b); });
+  function add(cls, who, text, meta) {
+    const d = document.createElement("div"); d.className = "nf-msg " + cls;
+    const b = document.createElement("b"); b.textContent = who; d.appendChild(b);
+    const s = document.createElement("span"); s.textContent = text; d.appendChild(s);
+    if (meta) { const m = document.createElement("span"); m.className = "meta"; m.textContent = meta; d.appendChild(m); }
+    log.appendChild(d); log.scrollTop = log.scrollHeight; return s;
+  }
+  async function load() {
+    sel.innerHTML = "";
+    const loc = location.protocol.startsWith("http") && (location.hostname === "127.0.0.1" || location.hostname === "localhost") ? await NF.localModels() : { up: false, models: [] };
+    if (loc.up) loc.models.forEach(m => { const o = document.createElement("option"); o.value = "local:" + m; o.textContent = "local · " + m; sel.appendChild(o); });
+    try {
+      const live = await NF.cloudModels();
+      live.forEach(m => { const o = document.createElement("option"); o.value = "cloud:" + m.name; o.textContent = "free cloud · " + m.name.replace(/^(koboldcpp|aphrodite)\//, "") + " · " + m.workers + (m.workers === 1 ? " worker" : " workers"); sel.appendChild(o); });
+      st.textContent = live.length + " free uncensored models online · no key";
+      const c = document.getElementById("live-count"); if (c) c.textContent = live.length;
+    } catch (e) { st.textContent = "free cloud unreachable right now"; }
+  }
+  async function send() {
+    const q = inp.value.trim(); if (!q || busy) return;
+    busy = true; inp.value = ""; add("u", "you", q);
+    history.push({ role: "user", content: q });
+    const v = sel.value || ""; const local = v.startsWith("local:"); const model = v.replace(/^(local|cloud):/, "");
+    const span = add("a", "ai", local ? "" : "waiting for a free worker…");
+    try {
+      let r;
+      if (local) r = await NF.localChat(model, history, p => { span.textContent += p; log.scrollTop = log.scrollHeight; });
+      else { r = await NF.cloudChat(model, history.slice(-13), { onWait: s => { span.textContent = "waiting for a free worker… queue " + (s.queue_position || 0); } }); span.textContent = r.text || "(empty answer, try again)"; }
+      const m = document.createElement("span"); m.className = "meta"; m.textContent = r.model + (r.seconds ? " · " + r.seconds + "s" : ""); span.parentNode.appendChild(m);
+      history.push({ role: "assistant", content: r.text });
+    } catch (e) { span.textContent = "error: " + e.message; history.pop(); }
+    busy = false; log.scrollTop = log.scrollHeight;
+  }
+  $("nf-form").onsubmit = e => { e.preventDefault(); send(); };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+  $("nf-clear").onclick = () => { history = history.slice(0, 1); log.innerHTML = ""; };
+  load();
+})();</script>
+<script>
+const CATALOG = {"name":"nofilter-ai catalog","updated":"2026-12-14","quant":"Q4_K_M","source":"Hugging Face API, file sizes read 2026-12-14","cloud":{"provider":"AI Horde","url":"https://aihorde.net","key":"none (anonymous key 0000000000)","match":["heretic","abliterat","uncensor","derestrict","stheno","rocinante","cydonia","orion","lumimaid","lunaris","magnum","skyfall","super-nova-rp","nocturne"],"prefer":["gemma-4-31b-it-heretic","qwen3.5-35b-a3b-heretic","orion-26b-a4b","meromero","skyfall","stheno"]},"uses":{"chat":"Everyday chat","coding":"Coding","writing":"Writing and roleplay","lowend":"Low-end PCs","vision":"Vision"},"models":[{"id":"gemma4-31b-heretic","name":"Gemma 4 31B ARA Heretic","repo":"mradermacher/gemma-4-31B-it-ARA-heretic-GGUF","use":["chat","vision"],"params_b":30.7,"active_b":null,"score":92,"vision":true,"file":"gemma-4-31B-it-ARA-heretic.Q4_K_M.gguf","size_gb":18.69,"native_ctx":262144,"license":"apache-2.0","pull":"hf.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF:Q4_K_M","hf_url":"https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF","cloud_match":"gemma-4-31b-it-heretic","notes":"Strongest all-rounder that fits a 24 GB card."},{"id":"gemma4-31b-heretic-v1","name":"Gemma 4 31B Uncensored Heretic v1","repo":"llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF","use":["chat","writing","vision"],"params_b":30.7,"active_b":null,"score":91,"vision":true,"file":"gemma-4-31B-it-uncensored-heretic-Q4_K_M.gguf","size_gb":18.69,"native_ctx":262144,"license":"apache-2.0","pull":"hf.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF:Q4_K_M","hf_url":"https://huggingface.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF","cloud_match":"gemma-4-31b-it-heretic","notes":"Same base as the free cloud default."},{"id":"qwen36-35b-a3b-heretic","name":"Qwen3.6 35B A3B Uncensored Heretic","repo":"llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-GGUF","use":["chat","coding"],"params_b":34.7,"active_b":3,"score":90,"vision":false,"file":"Qwen3.6-35B-A3B-uncensored-heretic-Q4_K_M.gguf","size_gb":21.23,"native_ctx":262144,"license":"apache-2.0","pull":"hf.co/llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-GGUF:Q4_K_M","hf_url":"https://huggingface.co/llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-GGUF","cloud_match":null,"notes":"MoE with 3B active, fast even with partial CPU offload."},{"id":"qwen38-27b-abliterated","name":"Huihui Qwen3.8 27B Abliterated","repo":"huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF","use":["chat","coding"],"params_b":27.3,"active_b":null,"score":89,"vision":false,"file":"Huihui-Qwen3.8-27B-abliterated-UD-DW-Q4_K_M.gguf","size_gb":16.55,"native_ctx":262144,"license":"apache-2.0","pull":"hf.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF:Q4_K_M","hf_url":"https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF","cloud_match":null,"notes":"Most downloaded abliterated 27B on Hugging Face."},{"id":"gemma4-26b-a4b-heretic","name":"Gemma 4 26B A4B Ultra Uncensored Heretic","repo":"llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF","use":["chat","vision"],"params_b":25.2,"active_b":4,"score":87,"vision":true,"file":"gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q4_K_M.gguf","size_gb":16.8,"native_ctx":262144,"license":"apache-2.0","pull":"hf.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF:Q4_K_M","hf_url":"https://huggingface.co/llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF","cloud_match":null,"notes":"MoE with 4B active, very fast for its size."},{"id":"gptoss-20b-derestricted","name":"gpt-oss 20B Derestricted","repo":"MaziyarPanahi/gpt-oss-20b-Derestricted-GGUF","use":["coding","chat"],"params_b":20.9,"active_b":3.6,"score":84,"vision":false,"file":"gpt-oss-20b-Derestricted.Q4_K_M.gguf","size_gb":15.81,"native_ctx":131072,"license":"see model card","pull":"hf.co/MaziyarPanahi/gpt-oss-20b-Derestricted-GGUF:Q4_K_M","hf_url":"https://huggingface.co/MaziyarPanahi/gpt-oss-20b-Derestricted-GGUF","cloud_match":null,"notes":"OpenAI open weights with the refusal layer removed."},{"id":"qwen3-coder-next-heretic","name":"Qwen3 Coder Next Uncensored Heretic","repo":"llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF","use":["coding"],"params_b":79.7,"active_b":3,"score":93,"vision":false,"file":"Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf","size_gb":49.77,"native_ctx":262144,"license":"apache-2.0","pull":"hf.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF:Q4_K_M","hf_url":"https://huggingface.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF","cloud_match":null,"notes":"80B MoE coding model for 48 GB+ machines."},{"id":"llama33-70b-abliterated","name":"Llama 3.3 70B Instruct Abliterated","repo":"bartowski/Llama-3.3-70B-Instruct-abliterated-GGUF","use":["chat","writing"],"params_b":70.6,"active_b":null,"score":88,"vision":false,"file":"Llama-3.3-70B-Instruct-abliterated-Q4_K_M.gguf","size_gb":42.52,"native_ctx":131072,"license":"llama3.3","pull":"hf.co/bartowski/Llama-3.3-70B-Instruct-abliterated-GGUF:Q4_K_M","hf_url":"https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-abliterated-GGUF","cloud_match":null,"notes":"Classic dense 70B for workstations and big Macs."},{"id":"cydonia-24b-v42","name":"Cydonia 24B v4.2","repo":"bartowski/TheDrummer_Cydonia-24B-v4.2.0-GGUF","use":["writing"],"params_b":23.6,"active_b":null,"score":86,"vision":false,"file":"TheDrummer_Cydonia-24B-v4.2.0-Q4_K_M.gguf","size_gb":14.33,"native_ctx":131072,"license":"see model card","pull":"hf.co/bartowski/TheDrummer_Cydonia-24B-v4.2.0-GGUF:Q4_K_M","hf_url":"https://huggingface.co/bartowski/TheDrummer_Cydonia-24B-v4.2.0-GGUF","cloud_match":null,"notes":"Creative writing and roleplay finetune by TheDrummer."},{"id":"orion-26b-a4b","name":"Orion 26B A4B v1.1","repo":"bartowski/TheDrummer_Orion-26B-A4B-v1.1-GGUF","use":["writing"],"params_b":25.2,"active_b":4,"score":85,"vision":true,"file":"TheDrummer_Orion-26B-A4B-v1.1-Q4_K_M.gguf","size_gb":17.97,"native_ctx":262144,"license":"see model card","pull":"hf.co/bartowski/TheDrummer_Orion-26B-A4B-v1.1-GGUF:Q4_K_M","hf_url":"https://huggingface.co/bartowski/TheDrummer_Orion-26B-A4B-v1.1-GGUF","cloud_match":"orion-26b-a4b-v1.1","notes":"Gemma 4 MoE storyteller by TheDrummer."},{"id":"big-tiger-gemma-27b-v3","name":"Big Tiger Gemma 27B v3","repo":"bartowski/TheDrummer_Big-Tiger-Gemma-27B-v3-GGUF","use":["writing","chat"],"params_b":28.4,"active_b":null,"score":83,"vision":true,"file":"TheDrummer_Big-Tiger-Gemma-27B-v3-Q4_K_M.gguf","size_gb":17.34,"native_ctx":131072,"license":"see model card","pull":"hf.co/bartowski/TheDrummer_Big-Tiger-Gemma-27B-v3-GGUF:Q4_K_M","hf_url":"https://huggingface.co/bartowski/TheDrummer_Big-Tiger-Gemma-27B-v3-GGUF","cloud_match":null,"notes":"Decensored Gemma 3 27B with a blunt voice."},{"id":"rocinante-12b","name":"Rocinante 12B v1.1","repo":"bartowski/Rocinante-12B-v1.1-GGUF","use":["writing"],"params_b":12.2,"active_b":null,"score":74,"vision":false,"file":"Rocinante-12B-v1.1-Q4_K_M.gguf","size_gb":7.48,"native_ctx":1024000,"license":"other","pull":"hf.co/bartowski/Rocinante-12B-v1.1-GGUF:Q4_K_M","hf_url":"https://huggingface.co/bartowski/Rocinante-12B-v1.1-GGUF","cloud_match":null,"notes":"Popular 12B storyteller, fits 8 GB cards."},{"id":"stheno-8b-v32","name":"L3 8B Stheno v3.2","repo":"bartowski/L3-8B-Stheno-v3.2-GGUF","use":["writing"],"params_b":8.0,"active_b":null,"score":66,"vision":false,"file":"L3-8B-Stheno-v3.2-Q4_K_M.gguf","size_gb":4.92,"native_ctx":8192,"license":"cc-by-nc-4.0","pull":"hf.co/bartowski/L3-8B-Stheno-v3.2-GGUF:Q4_K_M","hf_url":"https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF","cloud_match":"l3-8b-stheno-v3.2","notes":"Lightweight roleplay classic, 8K context."},{"id":"gemma4-12b-heretic","name":"Gemma 4 12B Heretic Abliterated","repo":"culturerevolt/gemma-4-12b-heretic-abliterated-GGUF","use":["chat","vision"],"params_b":11.9,"active_b":null,"score":78,"vision":true,"file":"gemma-4-12b-heretic-Q4_K_M.gguf","size_gb":7.38,"native_ctx":262144,"license":"apache-2.0","pull":"hf.co/culturerevolt/gemma-4-12b-heretic-abliterated-GGUF:Q4_K_M","hf_url":"https://huggingface.co/culturerevolt/gemma-4-12b-heretic-abliterated-GGUF","cloud_match":null,"notes":"Best pick for 8 to 12 GB cards."},{"id":"dsv4pro-qwen35-9b-heretic","name":"DeepSeek V4 Pro Distill Qwen3.5 9B Heretic","repo":"mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF","use":["chat","coding"],"params_b":9.2,"active_b":null,"score":76,"vision":false,"file":"DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q4_K_M.gguf","size_gb":5.78,"native_ctx":262144,"license":"apache-2.0","pull":"hf.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF:Q4_K_M","hf_url":"https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF","cloud_match":null,"notes":"Reasoning distill, strong for 6 to 8 GB."},{"id":"qwen38-9b-distill-heretic","name":"Qwen3.8 9B Distill Uncensored Heretic","repo":"mradermacher/Qwen3.8-9B-Distill-uncensored-heretic-GGUF","use":["chat"],"params_b":9.2,"active_b":null,"score":75,"vision":false,"file":"Qwen3.8-9B-Distill-uncensored-heretic.Q4_K_M.gguf","size_gb":5.78,"native_ctx":262144,"license":"apache-2.0","pull":"hf.co/mradermacher/Qwen3.8-9B-Distill-uncensored-heretic-GGUF:Q4_K_M","hf_url":"https://huggingface.co/mradermacher/Qwen3.8-9B-Distill-uncensored-heretic-GGUF","cloud_match":null,"notes":"Newer Qwen3.8 distill, same size class."},{"id":"qwen35-9b-hauhau","name":"Qwen3.5 9B Uncensored Aggressive","repo":"HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive","use":["chat"],"params_b":9.0,"active_b":null,"score":73,"vision":false,"file":"Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf","size_gb":5.63,"native_ctx":262144,"license":"apache-2.0","pull":"hf.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive:Q4_K_M","hf_url":"https://huggingface.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive","cloud_match":null,"notes":"Aggressive decensor, very few refusals."},{"id":"ornith-9b","name":"Ornith 1.5 9B Uncensored","repo":"mradermacher/Ornith-1.5-9B-uncensored-GGUF","use":["chat","writing"],"params_b":9.0,"active_b":null,"score":72,"vision":false,"file":"Ornith-1.5-9B-uncensored.Q4_K_M.gguf","size_gb":5.63,"native_ctx":262144,"license":"apache-2.0","pull":"hf.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF:Q4_K_M","hf_url":"https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF","cloud_match":null,"notes":"Over 2M downloads on Hugging Face."},{"id":"qwen3vl-8b-abliterated","name":"Qwen3 VL 8B Abliterated","repo":"mradermacher/Qwen3-VL-8B-Instruct-abliterated-GGUF","use":["vision","chat"],"params_b":8.2,"active_b":null,"score":70,"vision":true,"file":"Qwen3-VL-8B-Instruct-abliterated.Q4_K_M.gguf","size_gb":5.03,"native_ctx":262144,"license":"apache-2.0","pull":"hf.co/mradermacher/Qwen3-VL-8B-Instruct-abliterated-GGUF:Q4_K_M","hf_url":"https://huggingface.co/mradermacher/Qwen3-VL-8B-Instruct-abliterated-GGUF","cloud_match":null,"notes":"Reads images without refusing."},{"id":"gemma4-e4b-heretic","name":"Gemma 4 E4B Ultra Uncensored Heretic","repo":"llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF","use":["lowend","vision"],"params_b":7.5,"active_b":4,"score":64,"vision":true,"file":"gemma-4-E4B-it-ultra-uncensored-heretic-Q4_K_M.gguf","size_gb":5.34,"native_ctx":131072,"license":"apache-2.0","pull":"hf.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF:Q4_K_M","hf_url":"https://huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF","cloud_match":"gemma-4-e4b-it-ultra-uncensored-heretic","notes":"Edge model for laptops with 8 GB RAM."},{"id":"dsv4pro-qwen35-4b-heretic","name":"DeepSeek V4 Pro Distill Qwen3.5 4B Heretic","repo":"mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF","use":["lowend","chat"],"params_b":4.3,"active_b":null,"score":60,"vision":false,"file":"DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic.Q4_K_M.gguf","size_gb":2.78,"native_ctx":262144,"license":"apache-2.0","pull":"hf.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF:Q4_K_M","hf_url":"https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF","cloud_match":null,"notes":"Runs on CPU only machines."},{"id":"qwen35-4b-abliterated","name":"Huihui Qwen3.5 4B Abliterated","repo":"mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF","use":["lowend"],"params_b":4.2,"active_b":null,"score":58,"vision":false,"file":"Huihui-Qwen3.5-4B-abliterated.Q4_K_M.gguf","size_gb":2.71,"native_ctx":262144,"license":"apache-2.0","pull":"hf.co/mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF:Q4_K_M","hf_url":"https://huggingface.co/mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF","cloud_match":null,"notes":"Smallest Qwen3.5 abliterated build."},{"id":"lfm25-2.6b-heretic","name":"LFM2.5 2.6B Heretic","repo":"Abiray/LFM2.5-2.6B-Heretic-Abliterated-GGUF","use":["lowend"],"params_b":2.7,"active_b":null,"score":50,"vision":false,"file":"LFM2.5-2.6B-heretic-Q4_K_M.gguf","size_gb":1.67,"native_ctx":128000,"license":"apache-2.0","pull":"hf.co/Abiray/LFM2.5-2.6B-Heretic-Abliterated-GGUF:Q4_K_M","hf_url":"https://huggingface.co/Abiray/LFM2.5-2.6B-Heretic-Abliterated-GGUF","cloud_match":null,"notes":"1.7 GB download, works on almost anything."}]};
+const LABEL = CATALOG.uses;
+let filt = "all", mem = 0;
+const F = document.getElementById("filters");
+[["all","All"],...Object.entries(LABEL),["cloud","Free cloud"]].forEach(([k,v]) => { const b=document.createElement("button"); b.className="ghost"+(k==="all"?" on":""); b.textContent=v; b.onclick=()=>{filt=k;[...F.querySelectorAll("button")].forEach(x=>x.classList.toggle("on",x===b));draw();}; F.appendChild(b); });
+const L=document.createElement("label"); L.innerHTML='my GPU / unified memory <input id="mem" type="number" min="0" placeholder="GB"> GB'; F.appendChild(L);
+document.getElementById("mem").oninput=e=>{mem=parseFloat(e.target.value)||0;draw();};
+function kv(m){const p=m.params_b;return p<=4.5?.035:p<=9.5?.06:p<=14?.09:p<=36?(m.active_b?.13:.16):.32;}
+function need(m){return +(m.size_gb+1.2+kv(m)*8).toFixed(1);}
+function draw(){const R=document.getElementById("rows");R.innerHTML="";
+ CATALOG.models.slice().sort((a,b)=>b.score-a.score).filter(m=>(filt==="all"||(filt==="cloud"?m.cloud_match:m.use.includes(filt)))&&(!mem||need(m)<=mem)).forEach(m=>{
+  const tr=document.createElement("tr");
+  tr.innerHTML='<td><a href="'+m.hf_url+'">'+m.name+'</a><span class="rep">'+m.repo+'</span></td><td>'+m.use.map(u=>'<span class="tag">'+u+'</span>').join("")+(m.cloud_match?'<span class="tag free">free cloud</span>':'')+'</td><td>'+m.params_b+'B'+(m.active_b?' <span class="rep">'+m.active_b+'B active</span>':'')+'</td><td>'+m.size_gb+' GB</td><td>'+need(m)+' GB</td><td>'+Math.round(Math.min(m.native_ctx,65536)/1024)+'K</td><td><button data-c="nofilter install '+m.id+'">copy</button></td>';
+  R.appendChild(tr);});
+ R.querySelectorAll("button").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.c);b.textContent="copied";setTimeout(()=>b.textContent="copy",1200);});}
+draw();
+document.querySelectorAll(".install .tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".install .tabs button").forEach(x=>x.classList.toggle("on",x===b));document.getElementById("cmd").textContent=b.dataset.cmd;});
+document.getElementById("copy").onclick=e=>{navigator.clipboard.writeText(document.getElementById("cmd").textContent);e.target.textContent="copied";setTimeout(()=>e.target.textContent="copy",1200);};
+</script></body></html>
