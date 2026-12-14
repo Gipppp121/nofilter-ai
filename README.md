@@ -31,7 +31,7 @@ Mainstream assistants hedge or refuse a lot of harmless things: a dark joke, a b
 
 nofilter gives you both paths behind one command:
 
-- **Free cloud, right now.** It talks to [AI Horde](https://aihorde.net), a crowdsourced network where volunteers serve open models. nofilter filters the live list down to uncensored builds (heretic, abliterated, derestricted, known story finetunes) and picks the best one online. No key, no signup.
+- **Free cloud, right now.** It talks to [AI Horde](https://aihorde.net), a crowdsourced network where volunteers serve open models. nofilter filters the live list down to uncensored builds (heretic, abliterated, derestricted, known story finetunes) and picks the strongest one online, with automatic retry and fallback. No key, no signup.
 - **Local, offline.** It reads your GPU, RAM and free disk, picks the strongest model from a verified catalog of 23 that fits, installs Ollama, pulls the Q4_K_M file from Hugging Face and sets an 8K to 64K context sized to your free memory.
 - **Proof, not promises.** `nofilter test` asks 20 harmless questions mainstream bots often refuse and counts real answers. `nofilter compare` sends one question to several models and prints them side by side.
 
@@ -98,6 +98,18 @@ nofilter web             # the same chat in your browser
 | `nofilter login` | Optional: save your own OpenRouter key and use `-m or:<model>` |
 
 Streaming: local models stream token by token. AI Horde returns the whole answer at once, so cloud answers are printed as they arrive.
+
+## How answers stay good
+
+Free cloud models are volunteer-run, so quality varies by worker. nofilter handles that instead of leaving it to luck:
+
+1. **Strongest first.** Live models are ranked by a quality score (Gemma 4 31B heretic, Qwen3.5 35B heretic, Skyfall 31B, Orion 26B, MeroMero 26B, then the rest). Small roleplay finetunes (Stheno, Lunaris, Lumimaid, 8B and under) are never picked automatically, only with `-m`. The ranking lives in `catalog/models.json` under `cloud.rank`.
+2. **Right template per family**, so no leaked tokens and no garbage: Gemma, Llama 3, Mistral, ChatML, and ChatML with thinking switched off for Qwen3.x.
+3. **Tuned sampling:** temperature 0.7, top_p 0.9, top_k 50, min_p 0.05, repetition penalty 1.08, and up to 1500 tokens per answer (if a busy worker offers anonymous users less, nofilter takes the offered length), so answers finish instead of stopping mid-sentence. A dangling last sentence is trimmed.
+4. **A system prompt written for hard questions:** facts with dates and numbers, the strongest case for each side, then a clear verdict when you ask for one; no "as an AI", no lecture, no closing disclaimer.
+5. **Every answer is checked** before you see it: refusal or policy-speak, "I have no opinions", piles of hedging, a missing verdict when you asked for one, too brief, wrong language, token loops. A trailing moralizing paragraph is stripped.
+6. **Auto-retry and fallback.** A bad answer is retried once with a firmer instruction, then handed to the next best live model. A worker that refused is skipped for the rest of the session. `-m` pins a model (it still retries on that model but never switches). The terminal prints `~ retrying with ...` and the footer shows the number of tries; the site chat does the same in its "auto" mode.
+7. **Local models** get the same system prompt and sampling in the generated Modelfile, plus a bigger context.
 
 ## How the local pick works
 
