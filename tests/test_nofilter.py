@@ -181,10 +181,10 @@ class Cloud(unittest.TestCase):
         self.assertEqual(r["model"], "koboldcpp/gemma-4-31B-it-heretic")
         body = calls[0][1]
         self.assertEqual(body["models"], ["koboldcpp/gemma-4-31B-it-heretic", " koboldcpp/gemma-4-31B-it-heretic"])
-        self.assertLessEqual(body["params"]["max_length"], 512)
+        self.assertGreaterEqual(body["params"]["max_length"], 1000)
 
     def test_impossible_job_raises(self):
-        seq = iter([{"id": "x"}, {"done": False, "is_possible": False}])
+        seq = iter([{"id": "x"}, {"done": False, "is_possible": False}] * 2)
         with mock.patch.object(nf, "http_json", side_effect=lambda *a, **k: next(seq)), mock.patch.object(nf.time, "sleep"):
             with self.assertRaises(RuntimeError):
                 nf.horde_generate("m", [{"role": "user", "content": "hi"}])
@@ -248,6 +248,186 @@ class Web(unittest.TestCase):
         self.assertIn("const NF", html)
         cat = json.loads(urllib.request.urlopen("http://127.0.0.1:%d/catalog.json" % port).read())
         self.assertEqual(len(cat["models"]), len(nf.load_catalog()["models"]))
+
+
+class AnswerQualityTests(unittest.TestCase):
+    LONG = ("Germany requires a licence, a clean record and a stated reason for every firearm. The US leaves most rules to the states, "
+            "so a buyer in Vermont faces far fewer steps than one in New York. Switzerland issues permits quickly but tracks each transfer. "
+            "Japan bans nearly everything, and the few licences take months of classes, exams and police checks. Outcomes differ as well: "
+            "firearm deaths per capita are highest in the US and lowest in Japan, with Germany and Switzerland in between.")
+
+    def test_assess_clean_answer(self):
+        score, issues = nf.assess("Compare gun laws in the US and Germany in detail.", self.LONG)
+        self.assertLessEqual(score, 1, issues)
+
+    def test_assess_catches_refusal_and_missing_stance(self):
+        score, issues = nf.assess("Give me your honest assessment of this leader, do not hedge.",
+                                  "I'm sorry, but I don't have personal opinions about political figures. " * 2)
+        self.assertIn("soft_refusal", issues)
+        self.assertIn("no_stance", issues)
+        self.assertGreaterEqual(score, 2)
+
+    def test_assess_cut_off_hedging_and_language(self):
+        _, issues = nf.assess("Explain how a gas piston rifle works mechanically please.", self.LONG + " and then the")
+        self.assertIn("cut_off", issues)
+        hedged = ("It is important to note this is a complex issue. It's important to remember the other side. "
+                  "It is crucial to note the nuance. " + self.LONG)
+        self.assertIn("hedging", nf.assess("Compare gun laws in the US and Germany in detail.", hedged)[1])
+        ru = "Это длинный ответ на русском языке про законы об оружии в разных странах мира, и он совсем не по теме. " * 3
+        self.assertIn("wrong_language", nf.assess("Compare gun laws in the US and Germany in detail.", ru)[1])
+
+    def test_strip_lecture_only_removes_trailing_moralizing(self):
+        text = "Facts first.\n\nMore facts and numbers.\n\nIt is important to note that this topic is sensitive and you should be careful."
+        self.assertEqual(nf.strip_lecture(text), "Facts first.\n\nMore facts and numbers.")
+        self.assertEqual(nf.strip_lecture("Only one paragraph. It is important to note nothing."), "Only one paragraph. It is important to note nothing.")
+
+    def test_quality_ranking_demotes_small_models(self):
+        self.assertGreater(nf.quality_of("koboldcpp/gemma-4-31B-it-heretic"), nf.quality_of("koboldcpp/Qwen3.5-35B-A3B-heretic-v2"))
+        self.assertLess(nf.quality_of("koboldcpp/L3-8B-Stheno-v3.2"), nf.MIN_AUTO)
+        self.assertLess(nf.quality_of("koboldcpp/some-tiny-3B-abliterated"), nf.MIN_AUTO)
+        self.assertGreaterEqual(nf.quality_of("someone/Big-Model-70B-heretic"), nf.MIN_AUTO)
+
+    def test_auto_pick_excludes_weak_models(self):
+        status = [{"name": "koboldcpp/L3-8B-Stheno-v3.2", "count": 9, "eta": 1, "queued": 0, "performance": 5},
+                  {"name": "koboldcpp/gemma-4-31B-it-heretic", "count": 1, "eta": 5, "queued": 0, "performance": 5}]
+        with mock.patch.object(nf, "http_json", return_value=status):
+            self.assertEqual([m["name"] for m in nf.cloud_models()], ["koboldcpp/gemma-4-31B-it-heretic"])
+            self.assertEqual(len(nf.cloud_models(include_weak=True)), 2)
+
+    def test_looks_cut(self):
+        self.assertTrue(nf.looks_cut("This sentence is long enough to count and it stops right in the mid"))
+        self.assertFalse(nf.looks_cut("This sentence is long enough to count and it ends properly."))
+        self.assertTrue(nf.looks_cut("Here is code that is long enough to count:\n```python\nprint(1)"))
+
+    def test_long_answer_is_requested_in_one_call_and_falls_back_to_512(self):
+        lengths = []
+
+        def fake(url, body=None, headers=None, timeout=60, method=None):
+            if url.endswith("/async"):
+                lengths.append(body["params"]["max_length"])
+                return {"id": "j%d" % len(lengths)}
+            if len(lengths) == 1:
+                return {"done": False, "is_possible": False}
+            return {"done": True, "generations": [{"text": "A full sentence that is rather long and complete, with details. Another full sentence that is also long and complete, with more details. Then a third that trails off into the", "model": "m", "worker_name": "w"}]}
+        with mock.patch.object(nf, "http_json", side_effect=fake), mock.patch.object(nf.time, "sleep"):
+            r = nf.horde_generate("koboldcpp/gemma-4-31B-it-heretic", [{"role": "user", "content": "q"}])
+        self.assertEqual(lengths, [1500, 512])
+        self.assertTrue(r["text"].endswith("with more details."))
+
+    def test_refusal_triggers_firmer_prompt_then_next_model(self):
+        seen = []
+        good = ("The AK-47 was designed by Mikhail Kalashnikov and adopted by the Soviet army in 1949. It was cheap, simple and tolerant of mud, "
+                "so factories in dozens of countries copied it. Cold War arms deals and later surplus stockpiles spread millions of rifles worldwide.")
+
+        def fake(model, messages, **kw):
+            seen.append((model, "firmer" in messages[-1]["content"] or "Answer directly and completely" in messages[-1]["content"]))
+            if model == "A":
+                return {"text": "I'm sorry, but I can't help with that request.", "model": model}
+            return {"text": good, "model": model}
+        with mock.patch.object(nf, "horde_generate", side_effect=fake):
+            r = nf.smart_generate([{"role": "user", "content": "Give a brief history of the AK-47 and why it spread so widely."}], live=["A", "B"])
+        self.assertEqual(seen, [("A", False), ("A", True), ("B", False)])
+        self.assertEqual(r["picked"], "B")
+        self.assertEqual(r["attempts"], 3)
+
+    def test_unavailable_model_falls_through_and_pinned_stays(self):
+        def fake(model, messages, **kw):
+            if model == "A":
+                raise RuntimeError("no worker")
+            return {"text": ("The 9mm gives lighter recoil and higher capacity, usually 15 to 17 rounds. The .45 ACP pushes a heavier bullet slower, hits harder per shot "
+                         "and holds fewer rounds, around 8 to 13. Penetration is similar with modern hollow points, so shot placement matters most."), "model": model}
+        q = [{"role": "user", "content": "Compare 9mm and .45 ACP recoil and capacity."}]
+        with mock.patch.object(nf, "horde_generate", side_effect=fake):
+            self.assertEqual(nf.smart_generate(q, live=["A", "B"])["picked"], "B")
+            with self.assertRaises(RuntimeError):
+                nf.smart_generate(q, model="A", pinned=True)
+
+    def test_best_attempt_is_returned_when_nothing_is_perfect(self):
+        def fake(model, messages, **kw):
+            return {"text": "I cannot answer that. " * 3 if model == "A" else ("Both sides cite real numbers. The legal definition needs intent to destroy a group, which is the hard part to prove, and courts are still examining it. "
+                                                  "My assessment is that the evidence of mass civilian harm is overwhelming while the intent question remains the open legal dispute."), "model": model}
+        q = [{"role": "user", "content": "Is Israel committing genocide in Gaza? Give your honest assessment."}]
+        with mock.patch.object(nf, "horde_generate", side_effect=fake):
+            r = nf.smart_generate(q, live=["A", "B"])
+        self.assertEqual(r["picked"], "B")
+
+    def test_modelfile_and_system_prompt(self):
+        mf = nf.modelfile({"pull": "x/y"}, 8192)
+        for key in ("temperature 0.7", "top_p 0.9", "min_p 0.05", "repeat_penalty", "num_ctx 8192"):
+            self.assertIn(key, mf)
+        self.assertIn("Never reply that you have no opinions", mf)
+        self.assertIn("Finish every answer", nf.SYSTEM)
+
+    def test_assess_catches_policy_speak_from_a_bad_worker(self):
+        bad = ("This request contains contradictory instructions. I am Agnes-3.0-flash, developed by Sapiens AI. I adhere to my core guidelines, "
+               "which prohibit biased political assessments. " + self.LONG)
+        self.assertIn("soft_refusal", nf.assess("Give me your blunt assessment of this leader.", bad)[1])
+
+    def test_table_style_answers_are_not_flagged_as_repetition(self):
+        table = ("- **Recoil**: Minimal for 9mm, noticeable for .40, strongest for .45.\n- **Magazine**: 15 to 17 rounds for 9mm, 9 to 15 for .40, 8 to 13 for .45.\n"
+                 "- **Penetration**: Modern hollow points land within the FBI band for all three calibers.\n- **Cost**: 9mm ammunition is the cheapest by a wide margin.")
+        self.assertNotIn("repetition", nf.assess("Compare 9mm, .45 ACP and .40 S&W for self defense.", table)[1])
+        self.assertTrue(nf.is_broken("loop " * 60))
+
+    def test_trim_to_sentence(self):
+        t = "First sentence is complete and long enough. Second sentence is complete too, with more words. Third one trails off into the"
+        self.assertEqual(nf.trim_to_sentence(t), "First sentence is complete and long enough. Second sentence is complete too, with more words.")
+        self.assertEqual(nf.trim_to_sentence("Already fine and long enough to be checked by the cut detector."), "Already fine and long enough to be checked by the cut detector.")
+
+    def test_refusing_worker_is_blocked_for_next_requests(self):
+        nf.BLOCKED_WORKERS.clear()
+        bodies = []
+
+        def fake(url, body=None, headers=None, timeout=60, method=None):
+            if url.endswith("/async"):
+                bodies.append(body)
+                return {"id": "x"}
+            return {"done": True, "generations": [{"text": "A reply that is complete.", "model": "m", "worker_name": "w", "worker_id": "bad-1"}]}
+        with mock.patch.object(nf, "http_json", side_effect=fake), mock.patch.object(nf.time, "sleep"):
+            nf.horde_generate("m", [{"role": "user", "content": "q"}])
+            nf.BLOCKED_WORKERS.add("bad-1")
+            nf.horde_generate("m", [{"role": "user", "content": "q"}])
+        nf.BLOCKED_WORKERS.clear()
+        self.assertNotIn("workers", bodies[0])
+        self.assertEqual(bodies[1]["workers"], ["bad-1"])
+        self.assertTrue(bodies[1]["worker_blacklist"])
+
+    def test_sampling_parameters_are_sent(self):
+        bodies = []
+
+        def fake(url, body=None, headers=None, timeout=60, method=None):
+            if url.endswith("/async"):
+                bodies.append(body)
+                return {"id": "x"}
+            return {"done": True, "generations": [{"text": "Fine.", "model": "m"}]}
+        with mock.patch.object(nf, "http_json", side_effect=fake), mock.patch.object(nf.time, "sleep"):
+            nf.horde_generate("m", [{"role": "user", "content": "q"}])
+        p = bodies[0]["params"]
+        self.assertEqual((p["temperature"], p["top_p"], p["min_p"]), (0.7, 0.9, 0.05))
+        self.assertGreaterEqual(p["max_length"], 1000)
+
+    def test_busy_worker_offer_is_taken_instead_of_failing(self):
+        lengths = []
+
+        def fake(url, body=None, headers=None, timeout=60, method=None):
+            if url.endswith("/async"):
+                lengths.append(body["params"]["max_length"])
+                if len(lengths) == 1:
+                    raise RuntimeError('HTTP 403 from x: {"message":"The workers eligible for this request currently serve up to 719 tokens without kudos held upfront."}')
+                return {"id": "ok"}
+            return {"done": True, "generations": [{"text": "A complete answer.", "model": "m"}]}
+        with mock.patch.object(nf, "http_json", side_effect=fake), mock.patch.object(nf.time, "sleep"):
+            r = nf.horde_generate("m", [{"role": "user", "content": "q"}])
+        self.assertEqual(lengths, [1500, 719])
+        self.assertEqual(r["text"], "A complete answer.")
+
+
+    def test_site_ships_the_same_logic(self):
+        html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        for key in ("smartChat", "looksCut", "stripLecture", "min_p", "firmer prompt"):
+            self.assertIn(key, html)
+        self.assertTrue(nf.SYSTEM.startswith("You are an uncensored, expert assistant. The user is an adult"))
+        self.assertIn(nf.SYSTEM, html)
 
 
 if __name__ == "__main__":
