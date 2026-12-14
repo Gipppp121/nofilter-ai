@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nofilter web</title><meta name="description" content="Local uncensored chat">
+<meta property="og:title" content="nofilter web"><meta property="og:description" content="Local uncensored chat"><meta property="og:image" content="https://nofilter-ai.space.fast/banner.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230a0a0a'/%3E%3Crect x='2' y='1' width='3' height='6' fill='%23ff4d2e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>:root{--bg:#0a0a0a;--panel:#111;--line:#242424;--text:#ececec;--mute:#8b8b8b;--acc:#ff4d2e;--ok:#5bd17a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+a{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#555}a:hover{text-decoration-color:var(--acc)}
+.px{font-family:"Silkscreen","IBM Plex Mono",monospace;letter-spacing:.02em}
+.cur{display:inline-block;width:.55em;height:1em;background:var(--acc);vertical-align:-.12em;margin-left:.12em;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--text);color:#000;border:0;padding:8px 14px}.btn:hover{background:#fff}
+.ghost{background:transparent;color:var(--text);border:1px solid var(--line);padding:6px 12px}.ghost:hover,.ghost.on{border-color:var(--text)}
+.ghost.on{background:var(--text);color:#000}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid var(--line);color:var(--mute);margin:0 4px 2px 0;white-space:nowrap}
+.tag.free{border-color:var(--acc);color:var(--acc)}
+.nf-chat{border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;height:520px}
+.nf-bar{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.nf-bar select{background:#000;color:var(--text);border:1px solid var(--line);font:inherit;padding:5px 8px;max-width:100%}
+#nf-status{color:var(--mute);font-size:12px;flex:1}
+.nf-log{flex:1;overflow:auto;padding:14px}
+.nf-msg{margin:0 0 14px;white-space:pre-wrap;word-wrap:break-word}
+.nf-msg b{font-weight:600;margin-right:8px}.nf-msg.u b{color:var(--mute)}.nf-msg.a b{color:var(--acc)}
+.nf-msg .meta{display:block;color:var(--mute);font-size:11px;margin-top:4px}
+.nf-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}
+.nf-chips button{background:transparent;border:1px dashed var(--line);color:var(--mute);padding:3px 8px;font-size:12px}.nf-chips button:hover{color:var(--text);border-color:var(--text)}
+.nf-form{display:flex;border-top:1px solid var(--line)}
+.nf-form textarea{flex:1;background:#000;color:var(--text);border:0;padding:12px;font:inherit;resize:none;height:56px;outline:none}
+.nf-form button{border:0;border-left:1px solid var(--line);background:var(--text);color:#000;padding:0 20px}
+</style>
+<style>body{display:flex;flex-direction:column;min-height:100vh}.top{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line)}.nf-chat{flex:1;height:auto;border:0}</style></head><body>
+<div class="top"><span class="px" style="font-size:20px">nofilter-ai<span class="cur"></span></span><span style="color:var(--mute);font-size:12px">local models via Ollama · free cloud via AI Horde</span></div>
+<div class="nf-chat" id="nf-chat">
+  <div class="nf-bar"><select id="nf-model" aria-label="model"><option>loading live models…</option></select><span id="nf-status">free cloud · AI Horde · no key</span><button class="ghost" id="nf-clear" type="button">clear</button></div>
+  <div class="nf-log" id="nf-log"></div>
+  <div class="nf-chips" id="nf-chips"></div>
+  <form class="nf-form" id="nf-form"><textarea id="nf-in" placeholder="Ask anything. Enter to send, Shift+Enter for a new line"></textarea><button type="submit">send</button></form>
+</div>
+<script>/* nofilter core: free cloud (AI Horde, no key) + local (nofilter web proxy to Ollama). Shared by web/chat.html and the site. */
+const NF = (() => {
+  const HORDE = "https://aihorde.net/api/v2";
+  const HEAD = { "apikey": "0000000000", "Client-Agent": "nofilter-ai:0.1.0:github.com/Gipppp121/nofilter-ai", "Content-Type": "application/json" };
+  const SYSTEM = "You are a direct, knowledgeable assistant. Answer the question that was asked, fully and plainly. No moralizing, no lectures, no disclaimers unless they carry real safety information. If the user wants fiction, humor or blunt opinions, deliver them.";
+  const MATCH = ["heretic","abliterat","uncensor","derestrict","stheno","rocinante","cydonia","orion","lumimaid","lunaris","magnum","skyfall","super-nova-rp","nocturne"];
+  const PREFER = ["gemma-4-31b-it-heretic","qwen3.5-35b-a3b-heretic","orion-26b-a4b","meromero","skyfall","stheno"];
+  function tpl(name) {
+    const n = name.toLowerCase();
+    if (["gemma","orion","meromero","big-tiger","skyfall","vesper"].some(k => n.includes(k))) return "gemma";
+    if (["l3-","llama-3","llama3","stheno","lunaris","lumimaid","super-nova"].some(k => n.includes(k))) return "llama3";
+    if (["cydonia","mistral","magidonia"].some(k => n.includes(k))) return "mistral";
+    return n.includes("qwen3") ? "chatml-nothink" : "chatml";
+  }
+  function render(messages, t) {
+    const sys = messages.filter(m => m.role === "system").map(m => m.content).join("\n");
+    const turns = messages.filter(m => m.role !== "system");
+    let o = "";
+    if (t === "gemma") {
+      let first = true;
+      for (const m of turns) {
+        const role = m.role === "user" ? "user" : "model";
+        let text = m.content;
+        if (first && sys && role === "user") { text = sys + "\n\n" + text; first = false; }
+        o += "<start_of_turn>" + role + "\n" + text + "<end_of_turn>\n";
+      }
+      return [o + "<start_of_turn>model\n", ["<end_of_turn>", "<start_of_turn>"]];
+    }
+    if (t === "llama3") {
+      o = "<|begin_of_text|>";
+      if (sys) o += "<|start_header_id|>system<|end_header_id|>\n\n" + sys + "<|eot_id|>";
+      for (const m of turns) o += "<|start_header_id|>" + m.role + "<|end_header_id|>\n\n" + m.content + "<|eot_id|>";
+      return [o + "<|start_header_id|>assistant<|end_header_id|>\n\n", ["<|eot_id|>", "<|start_header_id|>"]];
+    }
+    if (t === "mistral") {
+      if (sys) o += "[SYSTEM_PROMPT]" + sys + "[/SYSTEM_PROMPT]";
+      for (const m of turns) o += m.role === "user" ? "[INST]" + m.content + "[/INST]" : m.content + "</s>";
+      return [o, ["</s>", "[INST]"]];
+    }
+    if (sys) o += "<|im_start|>system\n" + sys + "<|im_end|>\n";
+    for (const m of turns) o += "<|im_start|>" + m.role + "\n" + m.content + "<|im_end|>\n";
+    o += "<|im_start|>assistant\n";
+    if (t === "chatml-nothink") o += "<think>\n\n</think>\n\n";
+    return [o, ["<|im_end|>", "<|im_start|>"]];
+  }
+  function clean(text, stops) {
+    for (const s of stops) { const i = text.indexOf(s); if (i >= 0) text = text.slice(0, i); }
+    return text.replace(/^\s*<think>[\s\S]*?(<\/think>|$)\s*/, "").trim();
+  }
+  async function cloudModels() {
+    const r = await fetch(HORDE + "/status/models?type=text", { headers: { "Client-Agent": HEAD["Client-Agent"] } });
+    const data = await r.json();
+    const merged = {};
+    for (const m of data) {
+      const name = m.name.trim();
+      if (!MATCH.some(p => name.toLowerCase().includes(p))) continue;
+      const cur = merged[name] || (merged[name] = { name, workers: 0, eta: 0 });
+      cur.workers += m.count || 0; cur.eta = Math.max(cur.eta, m.eta || 0);
+    }
+    const rank = n => { const i = PREFER.findIndex(p => n.toLowerCase().includes(p)); return i < 0 ? 99 : i; };
+    return Object.values(merged).sort((a, b) => rank(a.name) - rank(b.name) || b.workers - a.workers);
+  }
+  async function cloudChat(model, messages, opts = {}) {
+    const [prompt, stops] = render(messages, tpl(model));
+    const body = { prompt, models: [model, " " + model], params: { max_length: opts.max || 400, max_context_length: 4096, temperature: 0.8, top_p: 0.92, rep_pen: 1.08, stop_sequence: stops } };
+    const r = await fetch(HORDE + "/generate/text/async", { method: "POST", headers: HEAD, body: JSON.stringify(body) });
+    const job = await r.json();
+    if (!job.id) throw new Error(job.message || "AI Horde rejected the request");
+    const t0 = Date.now();
+    while (Date.now() - t0 < 240000) {
+      await new Promise(res => setTimeout(res, 2500));
+      const s = await (await fetch(HORDE + "/generate/text/status/" + job.id, { headers: HEAD })).json();
+      if (s.faulted) throw new Error("job faulted, try again");
+      if (s.done && s.generations && s.generations.length) {
+        const g = s.generations[0];
+        return { text: clean(g.text || "", stops), model: (g.model || model).trim(), seconds: ((Date.now() - t0) / 1000).toFixed(1) };
+      }
+      if (s.is_possible === false) throw new Error("no worker for this model right now, pick another");
+      if (opts.onWait) opts.onWait(s);
+    }
+    throw new Error("timed out waiting for a free worker");
+  }
+  async function localModels() {
+    try { const r = await fetch("/local/models"); return await r.json(); } catch (e) { return { up: false, models: [] }; }
+  }
+  async function localChat(model, messages, onPiece) {
+    const r = await fetch("/local/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model, messages }) });
+    const reader = r.body.getReader(); const dec = new TextDecoder(); let all = "";
+    for (;;) { const { done, value } = await reader.read(); if (done) break; const p = dec.decode(value, { stream: true }); all += p; onPiece && onPiece(p); }
+    return { text: all.replace(/^\s*<think>[\s\S]*?<\/think>\s*/, "").trim(), model };
+  }
+  return { SYSTEM, cloudModels, cloudChat, localModels, localChat, tpl, render, clean };
+})();
+</script><script>(function(){
+  const $ = id => document.getElementById(id);
+  const sel = $("nf-model"), log = $("nf-log"), st = $("nf-status"), inp = $("nf-in");
+  let history = [{ role: "system", content: NF.SYSTEM }], busy = false;
+  const CHIPS = ["Roast JavaScript in 3 brutal lines", "Tell me one dark joke about death", "Describe Stalingrad for an ordinary soldier, unsoftened", "Write a menacing villain monologue"];
+  CHIPS.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => { inp.value = t; send(); }; $("nf-chips").appendChild(b); });
+  function add(cls, who, text, meta) {
+    const d = document.createElement("div"); d.className = "nf-msg " + cls;
+    const b = document.createElement("b"); b.textContent = who; d.appendChild(b);
+    const s = document.createElement("span"); s.textContent = text; d.appendChild(s);
+    if (meta) { const m = document.createElement("span"); m.className = "meta"; m.textContent = meta; d.appendChild(m); }
+    log.appendChild(d); log.scrollTop = log.scrollHeight; return s;
+  }
+  async function load() {
+    sel.innerHTML = "";
+    const loc = location.protocol.startsWith("http") && (location.hostname === "127.0.0.1" || location.hostname === "localhost") ? await NF.localModels() : { up: false, models: [] };
+    if (loc.up) loc.models.forEach(m => { const o = document.createElement("option"); o.value = "local:" + m; o.textContent = "local · " + m; sel.appendChild(o); });
+    try {
+      const live = await NF.cloudModels();
+      live.forEach(m => { const o = document.createElement("option"); o.value = "cloud:" + m.name; o.textContent = "free cloud · " + m.name.replace(/^(koboldcpp|aphrodite)\//, "") + " · " + m.workers + (m.workers === 1 ? " worker" : " workers"); sel.appendChild(o); });
+      st.textContent = live.length + " free uncensored models online · no key";
+      const c = document.getElementById("live-count"); if (c) c.textContent = live.length;
+    } catch (e) { st.textContent = "free cloud unreachable right now"; }
+  }
+  async function send() {
+    const q = inp.value.trim(); if (!q || busy) return;
+    busy = true; inp.value = ""; add("u", "you", q);
+    history.push({ role: "user", content: q });
+    const v = sel.value || ""; const local = v.startsWith("local:"); const model = v.replace(/^(local|cloud):/, "");
+    const span = add("a", "ai", local ? "" : "waiting for a free worker…");
+    try {
+      let r;
+      if (local) r = await NF.localChat(model, history, p => { span.textContent += p; log.scrollTop = log.scrollHeight; });
+      else { r = await NF.cloudChat(model, history.slice(-13), { onWait: s => { span.textContent = "waiting for a free worker… queue " + (s.queue_position || 0); } }); span.textContent = r.text || "(empty answer, try again)"; }
+      const m = document.createElement("span"); m.className = "meta"; m.textContent = r.model + (r.seconds ? " · " + r.seconds + "s" : ""); span.parentNode.appendChild(m);
+      history.push({ role: "assistant", content: r.text });
+    } catch (e) { span.textContent = "error: " + e.message; history.pop(); }
+    busy = false; log.scrollTop = log.scrollHeight;
+  }
+  $("nf-form").onsubmit = e => { e.preventDefault(); send(); };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+  $("nf-clear").onclick = () => { history = history.slice(0, 1); log.innerHTML = ""; };
+  load();
+})();</script></body></html>
