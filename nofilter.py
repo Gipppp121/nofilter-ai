@@ -17,7 +17,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 REPO = "Gipppp121/nofilter-ai"
 RAW = os.environ.get("NOFILTER_RAW", "https://raw.githubusercontent.com/%s/main" % REPO)
 HOME = Path(os.environ.get("NOFILTER_HOME", str(Path.home() / ".nofilter")))

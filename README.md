@@ -118,6 +118,29 @@ Free cloud models are volunteer-run, so quality varies by worker. nofilter handl
 3. Full GPU fits win. Dense models that would spill into system RAM lose points because they get slow. MoE models (3B to 4B active) are allowed to spill because they stay fast.
 4. It writes a Modelfile with that context and a direct system prompt, and runs `ollama create nofilter`. If `ollama pull` cannot reach the Hugging Face CDN (proxies, firewalls), it downloads the GGUF directly with resume and builds from the local file.
 
+## Arena mode
+
+<p align="center">
+  <img src="assets/arena.png" alt="nofilter arena: one question answered by four free uncensored cloud models side by side, with timers, word counts and a vote" width="100%">
+</p>
+
+Open the [live site](https://nofilter-ai.space.fast/#arena) and switch the demo from **chat** to **arena**.
+
+- One question goes to 3 or 4 different uncensored models on the free AI Horde cloud at the same time. No key, same as chat.
+- Each column shows the model, a live timer, the word count, and a flag: answered, refused, or no answer.
+- While a model waits in the Horde queue, its column shows the queue position and an estimated wait.
+- If a chosen model has no free worker, the arena swaps in the next live model instead of leaving an empty column.
+- Vote for the best answer. A leaderboard in your browser (localStorage) keeps wins, battles and win rate per model.
+- **random battle** and the preset buttons start a fight with prompts from the 20 question refusal test: a dark joke, a roast, a villain monologue, an astrology verdict, Stalingrad, a pizza diss track, a breakup text.
+- Works on phones too, with the columns stacked.
+
+The normal chat is unchanged and stays on the **chat** tab.
+
+## Changelog
+
+- **0.2.0** (2026-12-17): Arena mode on the website. One question, 3 or 4 free cloud models side by side, live timers, word counts, refusal flags, queue position per column, voting and a local leaderboard.
+- **0.1.0** (2026-12-14): First release. Free cloud chat, local install, 23 model catalog, refusal test.
+
 ## Model catalog
 
 23 models, every one checked on Hugging Face on 2026-12-14: real repo, real Q4_K_M file. Source of truth: [catalog/models.json](catalog/models.json), shared by the CLI and the website. Free cloud means the same model family is served on AI Horde right now.
