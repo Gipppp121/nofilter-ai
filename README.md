@@ -9,7 +9,9 @@
 
 <p align="center">
   <a href="https://nofilter-ai.space.fast/"><b>Website and live demo</b></a> ·
+  <a href="#uncensored-agents">Agents</a> ·
   <a href="#install">Install</a> ·
+  <a href="#roadmap">Roadmap</a> ·
   <a href="#model-catalog">Models</a> ·
   <a href="#commands">Commands</a> ·
   <a href="#faq">FAQ</a>
@@ -118,6 +120,33 @@ Free cloud models are volunteer-run, so quality varies by worker. nofilter handl
 3. Full GPU fits win. Dense models that would spill into system RAM lose points because they get slow. MoE models (3B to 4B active) are allowed to spill because they stay fast.
 4. It writes a Modelfile with that context and a direct system prompt, and runs `ollama create nofilter`. If `ollama pull` cannot reach the Hugging Face CDN (proxies, firewalls), it downloads the GGUF directly with resume and builds from the local file.
 
+## Uncensored Agents
+
+<p align="center">
+  <img src="assets/agents.png" alt="nofilter squad: five original uncensored specialist agents (REX, VEX, KAI, NYX, MOR) live on the agents tab, with an agent chat open on the free cloud" width="100%">
+</p>
+
+Open the [live site](https://nofilter-ai.space.fast/#agents) and switch the demo to the **agents** tab. Five specialists, each with its own job, its own persona and a live chat on the same free AI Horde cloud, no key.
+
+- **REX** · red team. Security research, reverse engineering, threat modeling and raw technical analysis, no hand-holding.
+- **VEX** · fact and verdict. Geopolitics, history and controversial debates: strongest case for each side, real numbers, then a blunt verdict.
+- **KAI** · code and systems. Scripts, automation, debugging and architecture, zero boilerplate or moralizing.
+- **NYX** · ghostwriter. Sharp copy, satire, roasts, dark humor and scripts, no corporate AI tone.
+- **MOR** · devil's advocate. A brutal critic that tears apart your idea, pitch or argument and names the biggest reason it fails.
+
+Each agent builds on the uncensored system prompt so it stays in character and never lectures. Conversations are kept separate per agent in your browser, with a model picker, starter prompts, a refusal check and a reset.
+
+## Roadmap
+
+| Version | Status | What |
+|---|---|---|
+| v0.1 | shipped | Free uncensored cloud + 23 model local catalog, 20 of 20 refusal test |
+| v0.2 | shipped | Live Arena: 3 to 4 models side by side, refusal flags, voting and leaderboard |
+| v0.3 | shipped | Uncensored Agents: 5 specialists with original personas and live free-cloud chat |
+| v0.4 | next | `nofilter serve`: one command local OpenAI-compatible API, zero API keys |
+| v0.5 | planned | Live Censorship Benchmark: public side-by-side refusal scoreboard |
+| v0.6 | planned | Uncensored image generation, voice, and offline WebGPU in the browser |
+
 ## Arena mode
 
 <p align="center">
@@ -138,6 +167,7 @@ The normal chat is unchanged and stays on the **chat** tab.
 
 ## Changelog
 
+- **0.3.0** (2026-12-17): Uncensored Agents on the website. Five specialist agents (REX, VEX, KAI, NYX, MOR) with original personas, live free-cloud chat per agent, plus a public roadmap and a brand mark.
 - **0.2.0** (2026-12-17): Arena mode on the website. One question, 3 or 4 free cloud models side by side, live timers, word counts, refusal flags, queue position per column, voting and a local leaderboard.
 - **0.1.0** (2026-12-14): First release. Free cloud chat, local install, 23 model catalog, refusal test.
 
