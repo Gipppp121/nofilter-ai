@@ -430,5 +430,191 @@ class AnswerQualityTests(unittest.TestCase):
         self.assertIn(nf.SYSTEM, html)
 
 
+
+
+class TestCouncilAndServe(unittest.TestCase):
+    def test_parse_agent_list(self):
+        self.assertEqual(nf.parse_agent_list(None), ["rex", "vex", "kai", "nyx", "mor"])
+        self.assertEqual(nf.parse_agent_list("rex, MOR, rex"), ["rex", "mor"])
+        with self.assertRaises(RuntimeError):
+            nf.parse_agent_list("invalid_agent")
+
+    def test_run_council_and_cli_json(self):
+        calls = []
+
+        def fake_smart(messages, model=None, pinned=False, max_tokens=1500, live=None, **kw):
+            sys_txt = messages[0]["content"]
+            calls.append(sys_txt[:40])
+            if "Moderator of the nofilter-ai 5-Agent Council" in sys_txt:
+                return {"text": "CONSENSUS: Ship fast.\nSHARPEST DISSENT: MOR flags moat risk.\nBOTTOM LINE: Build it.", "model": "synth-model"}
+            return {"text": "Direct specialist answer from agent.", "model": model or "test-cloud-model"}
+
+        orig_smart = nf.smart_generate
+        orig_cloud = nf.cloud_models
+        nf.smart_generate = fake_smart
+        nf.cloud_models = lambda include_weak=False: [
+            {"name": "m1", "workers": 4, "quality": 80},
+            {"name": "m2", "workers": 3, "quality": 78},
+        ]
+        try:
+            res = nf.run_council("Should I build a local API?", agent_ids=["rex", "mor"], synthesize=True)
+            self.assertEqual(len(res["agents"]), 2)
+            self.assertEqual([a["id"] for a in res["agents"]], ["rex", "mor"])
+            self.assertIn("CONSENSUS:", res["verdict"])
+            self.assertFalse(res["agents"][0]["refusal"])
+
+            # Test --no-verdict
+            res_nv = nf.run_council("Test no verdict", agent_ids=["kai"], synthesize=False)
+            self.assertEqual(res_nv["verdict"], "")
+
+            # Test CLI --json
+            import io, contextlib
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = nf.main(["council", "--agents", "rex,vex", "--json", "Is open source winning?"])
+            self.assertEqual(rc, 0)
+            parsed = json.loads(buf.getvalue())
+            self.assertEqual(len(parsed["agents"]), 2)
+            self.assertIn("BOTTOM LINE:", parsed["verdict"])
+        finally:
+            nf.smart_generate = orig_smart
+            nf.cloud_models = orig_cloud
+
+    def test_serve_endpoints_cors_streaming_and_errors(self):
+        import threading
+        import urllib.request
+        import urllib.error
+        from http.server import ThreadingHTTPServer
+
+        captured_sys = []
+
+        def fake_smart(messages, model=None, pinned=False, max_tokens=1500, live=None, **kw):
+            captured_sys.append(messages[0]["content"])
+            if "Moderator of the nofilter-ai 5-Agent Council" in messages[0]["content"]:
+                return {"text": "CONSENSUS: Clear.\nSHARPEST DISSENT: MOR.\nBOTTOM LINE: Go.", "model": "synth-m"}
+            return {"text": "Hello from uncensored free cloud server.", "model": model or "mock/heretic-70b"}
+
+        orig_smart = nf.smart_generate
+        orig_cloud = nf.cloud_models
+        nf.smart_generate = fake_smart
+        nf.cloud_models = lambda include_weak=False: [{"name": "mock/heretic-70b", "workers": 5, "quality": 85}]
+
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), nf.make_serve_handler(timeout=15))
+        port = srv.server_address[1]
+        base = "http://127.0.0.1:%d" % port
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        try:
+            # 1. GET /health
+            with urllib.request.urlopen(base + "/health", timeout=5) as r:
+                self.assertEqual(r.status, 200)
+                self.assertEqual(r.headers.get("Access-Control-Allow-Origin"), "*")
+                h = json.loads(r.read().decode())
+                self.assertEqual(h["status"], "ok")
+                self.assertEqual(h["version"], nf.VERSION)
+                self.assertEqual(h["agents"], ["rex", "vex", "kai", "nyx", "mor"])
+
+            # 2. GET /v1/models
+            with urllib.request.urlopen(base + "/v1/models", timeout=5) as r:
+                m = json.loads(r.read().decode())
+                ids = [x["id"] for x in m["data"]]
+                for req in ("nofilter/auto", "nofilter/council", "nofilter/rex", "nofilter/mor", "mock/heretic-70b"):
+                    self.assertIn(req, ids)
+
+            # 3. OPTIONS CORS preflight
+            req = urllib.request.Request(base + "/v1/chat/completions", method="OPTIONS")
+            with urllib.request.urlopen(req, timeout=5) as r:
+                self.assertEqual(r.status, 204)
+                self.assertEqual(r.headers.get("Access-Control-Allow-Origin"), "*")
+
+            # 4. POST /v1/chat/completions (non-stream, agent routing nofilter/rex, arbitrary Bearer token)
+            payload = json.dumps({
+                "model": "nofilter/rex",
+                "messages": [{"role": "user", "content": "Explain ASLR bypass concepts."}],
+                "stream": False,
+            }).encode()
+            req = urllib.request.Request(
+                base + "/v1/chat/completions",
+                data=payload,
+                headers={"Content-Type": "application/json", "Authorization": "Bearer any-random-key"},
+            )
+            with urllib.request.urlopen(req, timeout=5) as r:
+                data = json.loads(r.read().decode())
+                self.assertEqual(data["object"], "chat.completion")
+                self.assertEqual(data["model"], "nofilter/rex")
+                self.assertIn("uncensored free cloud", data["choices"][0]["message"]["content"])
+                self.assertIn("usage", data)
+                self.assertTrue(any("You are REX" in s for s in captured_sys))
+
+            # 5. POST /v1/chat/completions (stream: true SSE, no auth header)
+            payload_s = json.dumps({
+                "model": "nofilter/auto",
+                "messages": [{"role": "user", "content": "Say hi."}],
+                "stream": True,
+            }).encode()
+            req_s = urllib.request.Request(
+                base + "/v1/chat/completions",
+                data=payload_s,
+                headers={"Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req_s, timeout=5) as r:
+                self.assertIn("text/event-stream", r.headers.get("Content-Type", ""))
+                raw_sse = r.read().decode()
+                self.assertIn("data: [DONE]", raw_sse)
+                chunks = [
+                    json.loads(line[6:])
+                    for line in raw_sse.splitlines()
+                    if line.startswith("data: ") and line != "data: [DONE]"
+                ]
+                self.assertTrue(len(chunks) >= 3)
+                joined = "".join(c["choices"][0]["delta"].get("content", "") for c in chunks)
+                self.assertIn("Hello from uncensored free cloud server.", joined)
+
+            # 6. POST /v1/chat/completions (nofilter/council)
+            payload_c = json.dumps({
+                "model": "nofilter/council",
+                "messages": [{"role": "user", "content": "Should we self-host?"}],
+                "stream": False,
+            }).encode()
+            req_c = urllib.request.Request(
+                base + "/v1/chat/completions",
+                data=payload_c,
+                headers={"Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req_c, timeout=5) as r:
+                dc = json.loads(r.read().decode())
+                self.assertEqual(dc["model"], "nofilter/council")
+                self.assertIn("COUNCIL WAR ROOM", dc["choices"][0]["message"]["content"])
+                self.assertIn("COUNCIL VERDICT", dc["choices"][0]["message"]["content"])
+
+            # 7. Malformed JSON -> 400 OpenAI-style error
+            req_bad = urllib.request.Request(
+                base + "/v1/chat/completions",
+                data=b"{not-json",
+                headers={"Content-Type": "application/json"},
+            )
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                urllib.request.urlopen(req_bad, timeout=5)
+            self.assertEqual(ctx.exception.code, 400)
+            err_body = json.loads(ctx.exception.read().decode())
+            self.assertIn("error", err_body)
+            self.assertEqual(err_body["error"]["type"], "invalid_request_error")
+
+            # 8. Missing messages -> 400
+            req_empty = urllib.request.Request(
+                base + "/v1/chat/completions",
+                data=json.dumps({"model": "nofilter/auto", "messages": []}).encode(),
+                headers={"Content-Type": "application/json"},
+            )
+            with self.assertRaises(urllib.error.HTTPError) as ctx2:
+                urllib.request.urlopen(req_empty, timeout=5)
+            self.assertEqual(ctx2.exception.code, 400)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+            nf.smart_generate = orig_smart
+            nf.cloud_models = orig_cloud
+
+
 if __name__ == "__main__":
     unittest.main()
