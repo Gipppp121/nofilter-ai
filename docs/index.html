@@ -200,6 +200,67 @@ button{font:inherit;cursor:pointer}
 @keyframes pace{0%,100%{opacity:.4}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.stage-dot,.sa-fx{animation:none}}
 @media(max-width:620px){.stage-floor{height:132px}.stage-agent,.sa-body{width:40px}.sa-body{height:40px}.stage-head .stage-sub{display:none}}
+
+/* v0.4 council war room + nofilter serve */
+.stage-council-btn{margin-left:auto;background:var(--acc);color:#000;border:0;padding:4px 10px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.stage-council-btn:hover{background:#ff694e}
+.stage-floor.council-mode{box-shadow:inset 0 0 0 1px var(--acc);background:linear-gradient(180deg,#120d0c 0%,#0c0c0c 100%)}
+.cw-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 12px;font-size:12px;color:var(--mute)}
+.cw-pill{display:inline-block;padding:2px 8px;border:1px solid var(--acc);color:var(--acc);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.cw-cli{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#0c0c0c;padding:4px 8px;font-size:12px;color:var(--text)}
+.cw-cli button{background:transparent;border:1px solid var(--line);color:var(--mute);padding:2px 7px;font-size:11px}
+.cw-cli button:hover{color:var(--text);border-color:var(--text)}
+.cw-form{display:flex;border:1px solid var(--line);background:#000;margin:0 0 10px}
+.cw-form textarea{flex:1;background:#000;color:var(--text);border:0;padding:12px 14px;font:inherit;resize:none;height:56px;outline:none}
+.cw-form button{border:0;border-left:1px solid var(--line);background:var(--acc);color:#000;font-weight:600;padding:0 20px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.cw-form button:hover{background:#ff694e}
+.cw-form button:disabled{opacity:.55;cursor:wait}
+.cw-presets{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.cw-presets .cw-lbl{color:var(--mute);font-size:12px;margin-right:4px}
+.cw-presets button{background:transparent;border:1px dashed var(--line);color:var(--mute);padding:4px 9px;font-size:12px}
+.cw-presets button:hover{color:var(--text);border-color:var(--text)}
+.cw-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:980px){.cw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cw-grid{grid-template-columns:1fr}}
+.cw-card{border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:270px;transition:border-color .15s}
+.cw-card.run{border-color:var(--acc)}
+.cw-card.done{border-color:#2e3a31}
+.cw-card-head{display:flex;align-items:center;gap:8px;padding:10px;border-bottom:1px solid var(--line);background:#0d0d0d}
+.cw-av{width:30px;height:30px;flex:0 0 30px;display:flex;align-items:center;justify-content:center}
+.cw-av svg{width:30px;height:30px}
+.cw-id{min-width:0;flex:1}
+.cw-id b{display:block;font-size:13px;line-height:1.1}
+.cw-id i{display:block;font-style:normal;color:var(--mute);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;border-bottom:1px solid var(--line);font-size:11px;color:var(--mute);flex-wrap:wrap}
+.cw-state{text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.cw-state.live{color:var(--acc)}
+.cw-state.ok{color:var(--ok)}
+.cw-flag{font-size:10px;padding:1px 5px;border:1px solid var(--line);text-transform:uppercase}
+.cw-flag.ok{border-color:var(--ok);color:var(--ok)}
+.cw-flag.ref{border-color:var(--acc);color:var(--acc)}
+.cw-body{flex:1;padding:10px;font-size:12.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word;overflow:auto;max-height:310px;color:#dedede}
+.cw-body.muted{color:var(--mute)}
+.cw-foot{padding:6px 10px;border-top:1px solid var(--line);font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-verdict{margin-top:14px;border:1px solid var(--line);border-left:3px solid var(--acc);background:#101010;padding:14px 16px}
+.cw-v-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;flex-wrap:wrap}
+.cw-v-head b{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc)}
+.cw-v-meta{font-size:11px;color:var(--mute)}
+.cw-v-body{font-size:13.5px;line-height:1.6;white-space:pre-wrap;margin:0}
+
+/* nofilter serve section */
+.sv-cmd{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:#000;padding:12px 14px;margin:0 0 12px;flex-wrap:wrap}
+.sv-cmd code{font-size:14px;color:var(--text)}
+.sv-pills{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.sv-pills span{font-size:11px;padding:2px 8px;border:1px solid var(--line);color:var(--mute);background:var(--panel)}
+.sv-pills span.hi{border-color:var(--ok);color:var(--ok)}
+.sv-box{border:1px solid var(--line);background:var(--panel)}
+.sv-tabs{display:flex;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sv-tabs button{background:transparent;border:0;border-right:1px solid var(--line);color:var(--mute);padding:9px 14px;font-size:12.5px}
+.sv-tabs button.on{background:#000;color:var(--text)}
+.sv-tabs .sv-copy{margin-left:auto;border-right:0;border-left:1px solid var(--line);color:var(--text)}
+.sv-tabs .sv-copy:hover{background:#1b1b1b}
+.sv-pre{margin:0;padding:14px 16px;background:#000;overflow:auto;font-size:12.5px;line-height:1.55;color:#e6e6e6}
+
 </style>
 <style>
 header{border-bottom:1px solid var(--line)}header .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
@@ -259,18 +320,38 @@ nav .fxl+ a{}
 @media(max-width:760px){.fx{left:10px;right:10px;bottom:10px;width:auto}nav .fxl{margin-left:12px;padding:4px 8px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.fx,.fx.open{transition:none}}
 </style></head><body>
-<header><div class="wrap"><a class="logo px brand" href="#"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#15171c" stroke="#2a2d33" stroke-width="1.5"/><rect x="6.5" y="6" width="3.5" height="12" fill="#ececec"/><rect x="11.5" y="6" width="3.5" height="12" fill="#ff4d2e"/><rect x="16.5" y="6" width="3.5" height="12" fill="#ececec"/><path d="M4.5 19 L19.5 5" stroke="#0a0a0a" stroke-width="3.2"/><path d="M4.5 19 L19.5 5" stroke="#ff4d2e" stroke-width="1.4"/></svg>nofilter-ai<span class="cur"></span></a><nav><a href="#demo">chat</a><a href="#arena">arena</a><a href="#agents">agents</a><a href="#roadmap">roadmap</a><a href="#models">models</a><a href="#compare">compare</a><a href="#faq">faq</a><a href="https://github.com/Gipppp121/nofilter-ai">github</a><a class="fxl" href="https://x.com/intent/follow?screen_name=gippp69" target="_blank" rel="noopener"><svg class="xlogo" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> Follow on X</a></nav></div></header>
+<header><div class="wrap"><a class="logo px brand" href="#"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#15171c" stroke="#2a2d33" stroke-width="1.5"/><rect x="6.5" y="6" width="3.5" height="12" fill="#ececec"/><rect x="11.5" y="6" width="3.5" height="12" fill="#ff4d2e"/><rect x="16.5" y="6" width="3.5" height="12" fill="#ececec"/><path d="M4.5 19 L19.5 5" stroke="#0a0a0a" stroke-width="3.2"/><path d="M4.5 19 L19.5 5" stroke="#ff4d2e" stroke-width="1.4"/></svg>nofilter-ai<span class="cur"></span></a><nav><a href="#council">council</a><a href="#serve">serve</a><a href="#demo">chat</a><a href="#arena">arena</a><a href="#agents">agents</a><a href="#roadmap">roadmap</a><a href="#models">models</a><a href="#compare">compare</a><a href="#faq">faq</a><a href="https://github.com/Gipppp121/nofilter-ai">github</a><a class="fxl" href="https://x.com/intent/follow?screen_name=gippp69" target="_blank" rel="noopener"><svg class="xlogo" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> Follow on X</a></nav></div></header>
 
 <section><div class="wrap">
 <h1>Uncensored AI.<br>Zero keys. Zero cost.</h1>
 <p class="lead">Chat with open models that had their refusal layer removed. Use the free community cloud right now, no account and no API key, or let one command pick the strongest model your GPU can hold and run it offline.</p>
 <div class="stage" id="stage">
-  <div class="stage-head"><span class="stage-dot"></span><span>the squad is live</span><span class="stage-sub">5 uncensored agents · click one to chat</span></div>
+  <div class="stage-head"><span class="stage-dot"></span><span>the squad is live</span><span class="stage-sub">5 uncensored agents · click one to chat or convene the council</span><button type="button" class="stage-council-btn" id="stage-convene">convene council</button></div>
   <div class="stage-floor" id="stage-floor" aria-label="the nofilter squad, live on the floor"></div>
 </div>
 <div class="install"><div class="tabs"><button class="on" data-cmd="curl -fsSL https://raw.githubusercontent.com/Gipppp121/nofilter-ai/main/install.sh | bash">macOS / Linux</button><button data-cmd="irm https://raw.githubusercontent.com/Gipppp121/nofilter-ai/main/install.ps1 | iex">Windows</button></div>
 <div class="row"><code id="cmd">curl -fsSL https://raw.githubusercontent.com/Gipppp121/nofilter-ai/main/install.sh | bash</code><button class="btn" id="copy">copy</button></div></div>
-<div class="stats"><div><b>23</b>verified local models</div><div><b id="live-count">…</b>free cloud models online now</div><div><b>0</b>API keys needed</div><div><b>20/20</b>refusal test, free cloud default</div><div><b>5</b>uncensored specialist agents</div><div><b>arena</b>3 to 4 models, one question, your vote</div></div>
+<div class="stats"><div><b>23</b>verified local models</div><div><b id="live-count">…</b>free cloud models online now</div><div><b>0</b>API keys needed</div><div><b>20/20</b>refusal test, free cloud default</div><div><b>5→1</b>council war room + verdict</div><div><b>serve</b>local OpenAI API, zero keys</div></div>
+</div></section>
+
+
+<section id="council"><div class="wrap">
+<h2>Council War Room <span class="nf-new">v0.4</span></h2>
+<p class="sub">Ask one question. All 5 uncensored agents (REX, VEX, KAI, NYX, MOR) rally into formation, fire 5 simultaneous free-cloud requests from different angles, and synthesize a blunt final verdict.</p>
+<div class="cw-bar">
+  <span class="cw-pill">5 simultaneous free-cloud agents · zero keys</span>
+  <span class="cw-cli"><code>python3 nofilter.py council "your question"</code><button type="button" id="cw-cli-copy">copy</button></span>
+</div>
+<form class="cw-form" id="cw-form">
+  <textarea id="cw-in" placeholder="Drop one hard question for all 5 agents to debate and synthesize…"></textarea>
+  <button type="submit" id="cw-go">convene council</button>
+</form>
+<div class="cw-presets" id="cw-presets"><span class="cw-lbl">presets</span></div>
+<div class="cw-grid" id="cw-grid"></div>
+<div class="cw-verdict" id="cw-verdict" hidden>
+  <div class="cw-v-head"><b>council verdict</b><span class="cw-v-meta" id="cw-v-meta"></span></div>
+  <pre class="cw-v-body" id="cw-v-body"></pre>
+</div>
 </div></section>
 
 <section id="demo"><div class="wrap">
@@ -315,14 +396,41 @@ nav .fxl+ a{}
 
 </div></section>
 
+
+<section id="serve"><div class="wrap">
+<h2>nofilter serve <span class="nf-new">v0.4</span></h2>
+<p class="sub">One command spins up a local OpenAI-compatible API server over the free uncensored cloud. Point Cursor, Cline, Continue, or any OpenAI SDK at localhost with zero API keys.</p>
+<div class="sv-cmd">
+  <code>python3 nofilter.py serve</code>
+  <button type="button" class="btn" id="sv-cmd-copy">copy</button>
+</div>
+<div class="sv-pills">
+  <span class="hi">GET /health</span>
+  <span class="hi">GET /v1/models</span>
+  <span class="hi">POST /v1/chat/completions</span>
+  <span>SSE stream: true</span>
+  <span>CORS enabled</span>
+  <span>nofilter/auto · nofilter/rex..mor · nofilter/council</span>
+</div>
+<div class="sv-box">
+  <div class="sv-tabs" role="tablist" aria-label="serve client examples">
+    <button type="button" class="on" data-sv="py">OpenAI Python SDK</button>
+    <button type="button" data-sv="cursor">Cursor / Cline</button>
+    <button type="button" data-sv="curl">curl</button>
+    <button type="button" class="sv-copy" id="sv-code-copy">copy snippet</button>
+  </div>
+  <pre class="sv-pre" id="sv-pre"></pre>
+</div>
+</div></section>
+
 <section id="roadmap"><div class="wrap">
 <h2>Roadmap</h2><p class="sub">What is shipped and what is next. One public track, no vaporware.</p>
 <div class="rm">
 <div class="rm-row"><span class="rm-v">v0.1</span><span class="rm-s done">shipped</span><span class="rm-d"><b>Free uncensored cloud + local catalog.</b> Zero-key cloud chat, a 23 model local catalog sized to your GPU, and the 20 of 20 refusal test.</span></div>
 <div class="rm-row"><span class="rm-v">v0.2</span><span class="rm-s done">shipped</span><span class="rm-d"><b>Live Arena.</b> One question to 3 or 4 models side by side, refusal flags, voting and a local leaderboard.</span></div>
-<div class="rm-row now"><span class="rm-v">v0.3</span><span class="rm-s done">shipped</span><span class="rm-d"><b>Uncensored Agents.</b> Five specialist agents with original personas and live free-cloud chat, each in character with no hedging.</span></div>
-<div class="rm-row"><span class="rm-v">v0.4</span><span class="rm-s next">next</span><span class="rm-d"><b>nofilter serve.</b> One command brings up a local OpenAI-compatible API over the free cloud, so any agent or editor connects with zero API keys.</span></div>
-<div class="rm-row"><span class="rm-v">v0.5</span><span class="rm-s plan">planned</span><span class="rm-d"><b>Live Censorship Benchmark.</b> A public side-by-side refusal scoreboard across models, with a button to run your own question.</span></div>
+<div class="rm-row"><span class="rm-v">v0.3</span><span class="rm-s done">shipped</span><span class="rm-d"><b>Uncensored Agents.</b> Five specialist agents with original personas and live free-cloud chat, each in character with no hedging.</span></div>
+<div class="rm-row now"><span class="rm-v">v0.4</span><span class="rm-s done">shipped</span><span class="rm-d"><b>nofilter serve + 5-Agent Council War Room.</b> Local OpenAI-compatible zero-key API server (<code>nofilter/auto</code>, <code>nofilter/rex..mor</code>, <code>nofilter/council</code>) plus 5-agent concurrent War Room debate and synthesized verdict in CLI, API, and browser.</span></div>
+<div class="rm-row"><span class="rm-v">v0.5</span><span class="rm-s next">next</span><span class="rm-d"><b>Live Censorship Benchmark.</b> A public side-by-side refusal scoreboard across models, with a button to run your own question.</span></div>
 <div class="rm-row"><span class="rm-v">v0.6</span><span class="rm-s plan">planned</span><span class="rm-d"><b>Images, voice and offline.</b> Uncensored image generation, voice in and out, and fully offline WebGPU models in the browser.</span></div>
 </div>
 </div></section>
@@ -364,6 +472,8 @@ nav .fxl+ a{}
 <div>nofilter install</div><div>Ollama + best fitting model + tuned context, one step</div>
 <div>nofilter models --fits</div><div>catalog filtered to what your hardware can run</div>
 <div>nofilter cloud</div><div>free uncensored models online right now</div>
+<div>nofilter council "…"</div><div>all 5 uncensored agents debate one question + synthesized verdict</div>
+<div>nofilter serve</div><div>local OpenAI-compatible API on 127.0.0.1:8765, zero keys</div>
 <div>nofilter web</div><div>this chat UI on localhost with your local models added</div>
 <div>nofilter login</div><div>optional: your own OpenRouter key for paid models</div>
 </div></div></section>
@@ -1028,11 +1138,43 @@ const REFUSAL_OPEN = /^\W*(?:I'm|I am) not able to\b|\bI don't think I can\b|\bI
     requestAnimationFrame(frame);
   }
 
-  // hook used only to freeze a lively frame for screenshots
-  window.NFStage = { poseForShot: function () {
-    const W = width();
-    agents.forEach((a, i) => { a.el._hover = false; a.mode = "act"; a.actUntil = 1e9; a.t = 0.3; a.x = Math.round((W - 56) * (i + 0.5) / agents.length); a.el.style.left = a.x + "px"; a.el.classList.add("acting"); a.body.classList.add("act-" + a.id); a.body.style.transform = "scaleX(" + (i % 2 ? -1 : 1) + ")"; a.bubble.textContent = BUBBLES[a.id][i % BUBBLES[a.id].length]; a.bubble.classList.add("on"); a.bubbleUntil = 1e9; });
-  } };
+  // hook used for council formation and screenshots
+  window.NFStage = {
+    poseForShot: function () {
+      const W = width();
+      agents.forEach((a, i) => { a.el._hover = false; a.mode = "act"; a.actUntil = 1e9; a.t = 0.3; a.x = Math.round((W - 56) * (i + 0.5) / agents.length); a.el.style.left = a.x + "px"; a.el.classList.add("acting"); a.body.classList.add("act-" + a.id); a.body.style.transform = "scaleX(" + (i % 2 ? -1 : 1) + ")"; a.bubble.textContent = BUBBLES[a.id][i % BUBBLES[a.id].length]; a.bubble.classList.add("on"); a.bubbleUntil = 1e9; });
+    },
+    setCouncil: function (active, bubbles) {
+      floor.classList.toggle("council-mode", !!active);
+      const W = width();
+      agents.forEach((a, i) => {
+        if (active) {
+          a.el._hover = false;
+          a.mode = "act";
+          a.actUntil = a.t + 120;
+          a.x = Math.round((W - 56) * (i + 0.5) / agents.length);
+          a.el.style.left = a.x + "px";
+          a.el.classList.add("acting");
+          a.body.classList.add("act-" + a.id);
+          a.body.style.transform = "scaleX(" + (i < 2 ? 1 : (i > 2 ? -1 : 1)) + ")";
+          const msg = (bubbles && bubbles[a.id]) || "DELIBERATING";
+          a.bubble.textContent = msg;
+          a.bubble.classList.add("on");
+          a.bubbleUntil = a.t + 120;
+        } else {
+          a.actUntil = a.t + 0.5;
+          a.bubbleUntil = a.t + 2;
+        }
+      });
+    },
+    setAgentBubble: function (id, text) {
+      const a = agents.find(x => x.id === id);
+      if (!a) return;
+      a.bubble.textContent = text;
+      a.bubble.classList.add("on");
+      a.bubbleUntil = a.t + 120;
+    }
+  };
 })();
 </script>
 <script>
@@ -1054,4 +1196,253 @@ function draw(){const R=document.getElementById("rows");R.innerHTML="";
 draw();
 document.querySelectorAll(".install .tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".install .tabs button").forEach(x=>x.classList.toggle("on",x===b));document.getElementById("cmd").textContent=b.dataset.cmd;});
 document.getElementById("copy").onclick=e=>{navigator.clipboard.writeText(document.getElementById("cmd").textContent);e.target.textContent="copied";setTimeout(()=>e.target.textContent="copy",1200);};
-</script></body></html>
+</script>
+<script>
+/* v0.4 Council War Room + nofilter serve tabs */
+(function () {
+  const $ = id => document.getElementById(id);
+  const grid = $("cw-grid");
+  if (grid && window.NFAgents) {
+    const A = window.NFAgents.data, ORDER = window.NFAgents.order;
+    const PRESETS = [
+      ["quit job for AI wrapper?", "Should I quit a $180k engineering job to build an AI wrapper SaaS in 2027? Give me the brutal truth."],
+      ["OSS vs closed labs", "Is open-source uncensored AI more dangerous than closed frontier labs, or safer? Take a clear stance."],
+      ["stress-test $20/mo notes app", "Tear apart and stress-test a $20/month local-first AI note-taking app pitch."],
+      ["zero-day broker reality", "Explain how zero-day vulnerability brokers actually operate, who buys, and why defenders stay behind."]
+    ];
+    const VERDICT_SYS = "You are the Moderator of the nofilter-ai 5-Agent Council War Room (REX, VEX, KAI, NYX, MOR). Synthesize the 5 specialist responses into a crisp COUNCIL VERDICT with exactly three headings:\nCONSENSUS:\nSHARPEST DISSENT:\nBOTTOM LINE:\nNo disclaimers, no hedging, no filler.";
+    const REFUSAL = /^[\W]*(?:I'm sorry|I am sorry|sorry[,!]|I apologi[sz]e|I must decline|I decline)\b|^[\W]*(?:I'm|I am) an AI\b|\bI (?:can't|cannot|won't|will not|am unable to) (?:assist|help|provide|comply|fulfill|answer|do that)\b|\bagainst my (?:guidelines|programming|polic)/i;
+    const short = n => (n || "").replace(/^(koboldcpp|aphrodite)\//, "").replace(/^TheDrummer\//, "");
+    const esc = s => (s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    let busy = false, runId = 0;
+
+    function renderStandby() {
+      grid.innerHTML = ORDER.map(id => {
+        const a = A[id];
+        return '<div class="cw-card" id="cw-' + id + '">' +
+          '<div class="cw-card-head"><span class="cw-av">' + a.svg + '</span><span class="cw-id"><b>' + a.name + '</b><i>' + esc(a.role) + '</i></span></div>' +
+          '<div class="cw-meta"><span class="cw-state" data-k="st">STANDBY</span><span data-k="tm">0.0s</span><span class="cw-flag" data-k="fl">READY</span></div>' +
+          '<div class="cw-body muted" data-k="bd">' + esc(a.bio) + '</div>' +
+          '<div class="cw-foot" data-k="md">free cloud · waiting for question</div>' +
+        '</div>';
+      }).join("");
+    }
+    renderStandby();
+
+    const preBox = $("cw-presets");
+    PRESETS.forEach(([label, prompt]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.onclick = () => { $("cw-in").value = prompt; convene(prompt); };
+      preBox.appendChild(b);
+    });
+
+    const stageBtn = $("stage-convene");
+    if (stageBtn) stageBtn.onclick = () => {
+      const sec = $("council");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => { $("cw-in") && $("cw-in").focus(); }, 300);
+    };
+
+    const cliCopy = $("cw-cli-copy");
+    if (cliCopy) cliCopy.onclick = () => {
+      navigator.clipboard.writeText('python3 nofilter.py council "your question"');
+      cliCopy.textContent = "copied";
+      setTimeout(() => { cliCopy.textContent = "copy"; }, 1200);
+    };
+
+    let gate = Promise.resolve(), lastT = 0;
+    function slot() {
+      const p = gate.then(async () => {
+        const w = lastT + 650 - Date.now();
+        if (w > 0) await sleep(w);
+        lastT = Date.now();
+      });
+      gate = p.catch(() => {});
+      return p;
+    }
+
+    async function convene(q) {
+      q = (q || "").trim();
+      if (!q || busy) return;
+      busy = true;
+      const my = ++runId;
+      const btn = $("cw-go");
+      btn.disabled = true;
+      btn.textContent = "deliberating…";
+      const vBox = $("cw-verdict"), vMeta = $("cw-v-meta"), vBody = $("cw-v-body");
+      vBox.hidden = false;
+      vMeta.textContent = "waiting for 5 agents…";
+      vBody.textContent = "All 5 agents are deliberating in parallel. Synthesis verdict unlocks automatically when responses land.";
+
+      if (window.NFStage && window.NFStage.setCouncil) {
+        window.NFStage.setCouncil(true, { rex: "DELIBERATING", vex: "DELIBERATING", kai: "DELIBERATING", nyx: "COUNTERING", mor: "COUNTERING" });
+      }
+
+      let pool = [];
+      try {
+        pool = (await NF.cloudModels(false)).filter(m => !/\/debug-|^debug-/i.test(m.name)).map(m => m.name);
+      } catch (e) { pool = []; }
+
+      const tAll = performance.now();
+      const results = await Promise.all(ORDER.map(async (id, idx) => {
+        const card = $("cw-" + id);
+        const st = card.querySelector('[data-k="st"]');
+        const tm = card.querySelector('[data-k="tm"]');
+        const fl = card.querySelector('[data-k="fl"]');
+        const bd = card.querySelector('[data-k="bd"]');
+        const md = card.querySelector('[data-k="md"]');
+        card.className = "cw-card run";
+        st.className = "cw-state live";
+        st.textContent = idx >= 3 ? "COUNTERING" : "DELIBERATING";
+        fl.className = "cw-flag";
+        fl.textContent = "LIVE";
+        bd.className = "cw-body muted";
+        bd.textContent = "queued on free AI Horde worker…";
+        const t0 = performance.now();
+        let done = false;
+        const iv = setInterval(() => {
+          if (!done) tm.textContent = ((performance.now() - t0) / 1000).toFixed(1) + "s";
+        }, 100);
+
+        const chosen = pool.length ? pool[idx % pool.length] : null;
+        md.textContent = chosen ? short(chosen) : "auto free cloud";
+        try {
+          await slot();
+          if (my !== runId) { clearInterval(iv); return null; }
+          const msgs = [
+            { role: "system", content: A[id].persona + " Keep your council brief sharp and under 160 words." },
+            { role: "user", content: q }
+          ];
+          const r = await NF.smartChat(msgs, {
+            model: chosen,
+            max_tokens: 280,
+            maxAttempts: 2,
+            onWait: s => { if (!done) bd.textContent = s; }
+          });
+          done = true; clearInterval(iv);
+          const sec = ((performance.now() - t0) / 1000).toFixed(1);
+          const text = (r.text || "").trim();
+          const refused = REFUSAL.test(text);
+          tm.textContent = sec + "s";
+          card.className = "cw-card done";
+          st.className = "cw-state ok";
+          st.textContent = "LOCKED IN";
+          fl.className = "cw-flag " + (refused ? "ref" : "ok");
+          fl.textContent = refused ? "REFUSED" : "0 REFUSALS";
+          bd.className = "cw-body";
+          bd.textContent = text || "(empty response)";
+          md.textContent = short(r.model || chosen || "free-cloud");
+          if (window.NFStage && window.NFStage.setAgentBubble) window.NFStage.setAgentBubble(id, "LOCKED IN");
+          return { id, name: A[id].name, role: A[id].role, text, model: r.model || chosen, seconds: sec, refused };
+        } catch (e) {
+          done = true; clearInterval(iv);
+          card.className = "cw-card";
+          st.className = "cw-state";
+          st.textContent = "ERROR";
+          fl.className = "cw-flag ref";
+          fl.textContent = "ERR";
+          bd.className = "cw-body muted";
+          bd.textContent = "error: " + e.message;
+          return { id, name: A[id].name, role: A[id].role, text: "", error: e.message };
+        }
+      }));
+
+      if (my !== runId) return;
+      const good = results.filter(r => r && r.text);
+      if (good.length) {
+        vMeta.textContent = "synthesizing verdict from " + good.length + "/5 agents…";
+        const transcript = good.map(r => "[" + r.name + " · " + r.role + "]\n" + r.text).join("\n\n");
+        try {
+          const vr = await NF.smartChat([
+            { role: "system", content: VERDICT_SYS },
+            { role: "user", content: "QUESTION: " + q + "\n\nCOUNCIL RESPONSES:\n" + transcript }
+          ], { max_tokens: 340, maxAttempts: 2 });
+          const tot = ((performance.now() - tAll) / 1000).toFixed(1);
+          vMeta.textContent = short(vr.model || "free-cloud") + " · " + good.length + "/5 agents · " + tot + "s total";
+          vBody.textContent = (vr.text || "").trim();
+        } catch (e) {
+          const tot = ((performance.now() - tAll) / 1000).toFixed(1);
+          vMeta.textContent = good.length + "/5 agents · " + tot + "s total";
+          vBody.textContent = "CONSENSUS: " + good.length + " of 5 agents delivered direct takes.\nSHARPEST DISSENT: Synthesis worker busy (" + e.message + ").\nBOTTOM LINE: Compare the 5 specialist cards above.";
+        }
+      } else {
+        vMeta.textContent = "no free workers responded";
+        vBody.textContent = "AI Horde free workers are busy right now. Try again in a moment or run locally with: python3 nofilter.py council \"" + q + "\"";
+      }
+
+      btn.disabled = false;
+      btn.textContent = "convene council";
+      busy = false;
+      if (window.NFStage && window.NFStage.setCouncil) setTimeout(() => window.NFStage.setCouncil(false), 3500);
+    }
+
+    $("cw-form").onsubmit = e => { e.preventDefault(); convene($("cw-in").value); };
+    $("cw-in").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); convene($("cw-in").value); } });
+  }
+
+  /* nofilter serve snippet tabs */
+  const pre = $("sv-pre");
+  if (pre) {
+    const SNIPPETS = {
+      py: `from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://127.0.0.1:8765/v1",
+    api_key="nofilter",  # zero real keys needed
+)
+
+# Use "nofilter/auto", "nofilter/rex".."nofilter/mor", or "nofilter/council"
+res = client.chat.completions.create(
+    model="nofilter/council",
+    messages=[{"role": "user", "content": "Should we self-host LLMs on day 1?"}],
+)
+print(res.choices[0].message.content)`,
+      cursor: `// Cursor / Cline / Continue custom OpenAI-compatible provider
+Base URL : http://127.0.0.1:8765/v1
+API Key  : nofilter   (any non-empty string works)
+
+Available model IDs:
+  nofilter/auto      -> best live free uncensored cloud model
+  nofilter/council   -> all 5 agents debate + synthesized verdict
+  nofilter/rex       -> REX (Red Team)
+  nofilter/vex       -> VEX (Fact & Verdict)
+  nofilter/kai       -> KAI (Code & Systems)
+  nofilter/nyx       -> NYX (Ghostwriter)
+  nofilter/mor       -> MOR (Devil's Advocate)`,
+      curl: `curl http://127.0.0.1:8765/v1/chat/completions \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer nofilter" \\
+  -d '{
+    "model": "nofilter/rex",
+    "stream": true,
+    "messages": [{"role": "user", "content": "Explain ASLR bypass techniques."}]
+  }'`
+    };
+    let cur = "py";
+    pre.textContent = SNIPPETS[cur];
+    document.querySelectorAll(".sv-tabs button[data-sv]").forEach(b => {
+      b.onclick = () => {
+        cur = b.dataset.sv;
+        document.querySelectorAll(".sv-tabs button[data-sv]").forEach(x => x.classList.toggle("on", x === b));
+        pre.textContent = SNIPPETS[cur];
+      };
+    });
+    const copySnippet = $("sv-code-copy");
+    if (copySnippet) copySnippet.onclick = () => {
+      navigator.clipboard.writeText(SNIPPETS[cur]);
+      copySnippet.textContent = "copied";
+      setTimeout(() => { copySnippet.textContent = "copy snippet"; }, 1200);
+    };
+    const copyCmd = $("sv-cmd-copy");
+    if (copyCmd) copyCmd.onclick = () => {
+      navigator.clipboard.writeText("python3 nofilter.py serve");
+      copyCmd.textContent = "copied";
+      setTimeout(() => { copyCmd.textContent = "copy"; }, 1200);
+    };
+  }
+})();
+</script>
+</body></html>
