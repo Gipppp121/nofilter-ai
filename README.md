@@ -136,6 +136,52 @@ Open the [live site](https://nofilter-ai.space.fast/#agents) and switch the demo
 
 Each agent builds on the uncensored system prompt so it stays in character and never lectures. Conversations are kept separate per agent in your browser, with a model picker, starter prompts, a refusal check and a reset.
 
+## v0.4.0 — `nofilter serve` + 5-Agent Council War Room
+
+### 1. Local OpenAI-Compatible Zero-Key API (`nofilter serve`)
+
+Start a local OpenAI-compatible API server over the free uncensored cloud with zero API keys and zero external dependencies:
+
+```bash
+python3 nofilter.py serve
+# listening on http://127.0.0.1:8765/v1
+```
+
+Endpoints:
+- `GET /health` — server status, version, endpoints, and squad agent IDs
+- `GET /v1/models` — lists `nofilter/auto`, `nofilter/council`, `nofilter/rex`..`nofilter/mor`, and top live free-cloud models
+- `POST /v1/chat/completions` — supports `stream: false` and real SSE `stream: true`, CORS enabled, accepts any `Authorization: Bearer ...` header (or none)
+
+**OpenAI Python SDK:**
+```python
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://127.0.0.1:8765/v1",
+    api_key="nofilter",
+)
+res = client.chat.completions.create(
+    model="nofilter/rex",  # or "nofilter/auto", "nofilter/council"
+    messages=[{"role": "user", "content": "Audit this auth flow for blind spots."}],
+)
+print(res.choices[0].message.content)
+```
+
+**Cursor / Cline / Continue:**
+- **Base URL:** `http://127.0.0.1:8765/v1`
+- **API Key:** `nofilter` (any string works)
+- **Model:** `nofilter/auto`, `nofilter/council`, or `nofilter/rex` / `vex` / `kai` / `nyx` / `mor`
+
+### 2. 5-Agent Council War Room (`nofilter council`)
+
+Send one question to all 5 uncensored specialists (**REX**, **VEX**, **KAI**, **NYX**, **MOR**) concurrently, inspect each agent's brief and refusal check, and get a synthesized **COUNCIL VERDICT** (Consensus, Sharpest Dissent, Bottom Line):
+
+```bash
+python3 nofilter.py council "Should we self-host LLMs on day 1?"
+python3 nofilter.py council --agents rex,kai,mor "Stress-test our launch plan"
+python3 nofilter.py council --json "Is open-source AI safer than closed labs?"
+```
+
 ## Roadmap
 
 | Version | Status | What |
@@ -143,8 +189,8 @@ Each agent builds on the uncensored system prompt so it stays in character and n
 | v0.1 | shipped | Free uncensored cloud + 23 model local catalog, 20 of 20 refusal test |
 | v0.2 | shipped | Live Arena: 3 to 4 models side by side, refusal flags, voting and leaderboard |
 | v0.3 | shipped | Uncensored Agents: 5 specialists with original personas and live free-cloud chat |
-| v0.4 | next | `nofilter serve`: one command local OpenAI-compatible API, zero API keys |
-| v0.5 | planned | Live Censorship Benchmark: public side-by-side refusal scoreboard |
+| v0.4 | **shipped** | `nofilter serve` (local OpenAI-compatible zero-key API) + 5-Agent Council War Room (CLI, API, and browser) |
+| v0.5 | **next** | Live Censorship Benchmark: public side-by-side refusal scoreboard |
 | v0.6 | planned | Uncensored image generation, voice, and offline WebGPU in the browser |
 
 ## Arena mode
